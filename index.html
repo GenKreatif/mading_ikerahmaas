@@ -135,6 +135,15 @@
       background: var(--primary-dark);
     }
 
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -284,7 +293,8 @@
     .card-actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.45rem;
+      flex-wrap: wrap;
     }
 
     .read-btn {
@@ -293,11 +303,28 @@
       color: var(--primary);
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      margin-right: 0.2rem;
     }
 
     .read-btn:hover {
       text-decoration: underline;
+    }
+
+    .edit-btn {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.78rem;
+      padding: 0.26rem 0.6rem;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .edit-btn:hover {
+      background: #dbeafe;
     }
 
     .delete-btn {
@@ -306,8 +333,8 @@
       color: var(--danger);
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.8rem;
-      padding: 0.28rem 0.65rem;
+      font-size: 0.78rem;
+      padding: 0.26rem 0.6rem;
       border-radius: 8px;
       transition: background 0.15s ease;
     }
@@ -405,6 +432,20 @@
       font-size: 0.83rem;
       color: var(--muted);
       margin-top: 0.4rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+      font-size: 0.88rem;
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .checkbox-row input {
+      width: auto;
     }
 
     .status-msg {
@@ -620,6 +661,7 @@
     </section>
   </main>
 
+  <!-- Modal Baca Artikel / File -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
@@ -632,6 +674,78 @@
       <p id="modalMeta" style="color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem;"></p>
       <div id="modalBody" style="white-space: pre-line; font-size: 0.98rem;"></div>
       <div id="modalFileArea"></div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Karya -->
+  <div class="modal-backdrop" id="editModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="tag">Edit Karya</span>
+          <h2 id="editModalTitle" style="margin-top: 0.5rem;">Ubah Data & File Karya</h2>
+        </div>
+        <button class="close-btn" id="closeEditModal" aria-label="Tutup">✕</button>
+      </div>
+
+      <form id="editKaryaForm">
+        <input type="hidden" id="editPostId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="editNamaPengirim">Nama Pengirim *</label>
+            <input type="text" id="editNamaPengirim" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editKategoriKarya">Kategori *</label>
+            <select id="editKategoriKarya" required>
+              <option value="Karya">Karya (Puisi / Cerpen / Poster / Foto)</option>
+              <option value="Artikel">Artikel / Opini</option>
+              <option value="Pengumuman">Pengumuman</option>
+              <option value="Agenda">Agenda / Kegiatan</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="editJudulKarya">Judul Karya *</label>
+            <input type="text" id="editJudulKarya" required />
+          </div>
+
+          <div class="form-group full">
+            <label for="editRingkasanKarya">Ringkasan Singkat *</label>
+            <input type="text" id="editRingkasanKarya" required />
+          </div>
+
+          <div class="form-group full">
+            <label for="editIsiKarya">Isi Tulisan Lengkap</label>
+            <textarea id="editIsiKarya" rows="4"></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label for="editFileInput">Ganti File Lampiran (Opsional: PDF, Foto, atau Word)</label>
+            <div class="file-drop">
+              <p id="currentFileInfo" class="file-hint" style="margin-top: 0; margin-bottom: 0.5rem; font-weight: 600;"></p>
+              <input
+                type="file"
+                id="editFileInput"
+                accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.doc,.docx,application/pdf,image/*,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              />
+              <p class="file-hint">Biarkan kosong jika tidak ingin mengganti file yang sudah ada (maksimal 100 MB).</p>
+              <label class="checkbox-row" id="removeOldFileWrap" style="display: none;">
+                <input type="checkbox" id="removeOldFileCheck" />
+                Hapus file lampiran saat ini (tanpa upload file baru)
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="editFormStatus" class="status-msg"></div>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem;">
+          <button type="submit" id="saveEditBtn" class="btn btn-primary">Simpan Perubahan</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary">Batal</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -662,12 +776,16 @@
 
     let allPosts = [...defaultPosts];
     let activeCategory = "Semua";
+    let editingPost = null;
 
     const grid = document.getElementById("madingGrid");
     const searchInput = document.getElementById("searchInput");
     const categoryTabs = document.getElementById("categoryTabs");
     const modalBackdrop = document.getElementById("modalBackdrop");
     const closeModal = document.getElementById("closeModal");
+    const editModalBackdrop = document.getElementById("editModalBackdrop");
+    const closeEditModal = document.getElementById("closeEditModal");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
     const setupNotice = document.getElementById("setupNotice");
 
     function escapeHtml(str) {
@@ -717,6 +835,64 @@
       return "Baca →";
     }
 
+    function validateSelectedFile(file) {
+      if (!file) return null;
+      const allowedExt = /\.(pdf|jpe?g|png|webp|gif|docx?)$/i.test(file.name);
+      const allowedMime =
+        file.type === "application/pdf" ||
+        file.type.startsWith("image/") ||
+        file.type === "application/msword" ||
+        file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+      if (!allowedExt && !allowedMime) {
+        return "Format file harus PDF, Foto (JPG/PNG/WEBP/GIF), atau Word (DOC/DOCX)!";
+      }
+
+      if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+        return `Ukuran file maksimal ${MAX_FILE_SIZE_MB} MB.`;
+      }
+      return null;
+    }
+
+    function verifyAdminPin(actionLabel) {
+      if (!ADMIN_PIN.trim()) return true;
+      const inputPin = prompt(`Masukkan PIN Admin untuk ${actionLabel}:`);
+      if (inputPin === null) return false;
+      if (inputPin.trim() !== ADMIN_PIN.trim()) {
+        alert("PIN salah!");
+        return false;
+      }
+      return true;
+    }
+
+    async function removeStorageFileByUrl(url) {
+      if (!url) return true;
+      const marker = "/storage/v1/object/public/mading-pdfs/";
+      const idx = url.indexOf(marker);
+      if (idx === -1) return true;
+      const filePath = decodeURIComponent(url.slice(idx + marker.length).split("?")[0]);
+      const { data, error } = await sb.storage.from("mading-pdfs").remove([filePath]);
+      return !error && Array.isArray(data) && data.length > 0;
+    }
+
+    async function uploadFileToStorage(file) {
+      const safeFileName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+      const { error: uploadError } = await sb.storage
+        .from("mading-pdfs")
+        .upload(safeFileName, file, {
+          contentType: file.type || "application/octet-stream",
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: publicUrlData } = sb.storage
+        .from("mading-pdfs")
+        .getPublicUrl(safeFileName);
+
+      return publicUrlData.publicUrl;
+    }
+
     function renderPosts() {
       const keyword = searchInput.value.trim().toLowerCase();
       const filtered = allPosts.filter((post) => {
@@ -756,7 +932,8 @@
                 </button>
                 ${
                   String(post.id) !== "default-1"
-                    ? `<button class="delete-btn" data-delete-id="${escapeHtml(post.id)}">Hapus</button>`
+                    ? `<button class="edit-btn" data-edit-id="${escapeHtml(post.id)}">Edit</button>
+                       <button class="delete-btn" data-delete-id="${escapeHtml(post.id)}">Hapus</button>`
                     : ""
                 }
               </div>
@@ -767,18 +944,123 @@
         .join("");
     }
 
-    async function deletePost(post, btnEl) {
-      if (ADMIN_PIN.trim()) {
-        const inputPin = prompt(`Masukkan PIN Admin untuk menghapus "${post.judul}":`);
-        if (inputPin === null) return;
-        if (inputPin.trim() !== ADMIN_PIN.trim()) {
-          alert("PIN salah! Karya tidak dihapus.");
-          return;
-        }
+    function openEditModal(post) {
+      if (!verifyAdminPin(`mengedit "${post.judul}"`)) return;
+
+      editingPost = post;
+      document.getElementById("editPostId").value = post.id;
+      document.getElementById("editNamaPengirim").value = post.penulis || "";
+      document.getElementById("editKategoriKarya").value = post.kategori || "Karya";
+      document.getElementById("editJudulKarya").value = post.judul || "";
+      document.getElementById("editRingkasanKarya").value = post.ringkasan || "";
+      document.getElementById("editIsiKarya").value = post.isi || "";
+      document.getElementById("editFileInput").value = "";
+      document.getElementById("removeOldFileCheck").checked = false;
+
+      const editStatus = document.getElementById("editFormStatus");
+      editStatus.className = "status-msg";
+      editStatus.textContent = "";
+
+      const currentFileInfo = document.getElementById("currentFileInfo");
+      const removeOldWrap = document.getElementById("removeOldFileWrap");
+
+      if (post.pdf_url) {
+        const rawName = decodeURIComponent(post.pdf_url.split("/").pop().split("?")[0]);
+        currentFileInfo.textContent = `File saat ini: ${rawName}`;
+        removeOldWrap.style.display = "flex";
       } else {
-        const yakin = confirm(`Yakin ingin menghapus karya "${post.judul}"?`);
-        if (!yakin) return;
+        currentFileInfo.textContent = "Saat ini belum ada file lampiran.";
+        removeOldWrap.style.display = "none";
       }
+
+      editModalBackdrop.classList.add("open");
+    }
+
+    function closeEditModalFn() {
+      editModalBackdrop.classList.remove("open");
+      editingPost = null;
+    }
+
+    closeEditModal.addEventListener("click", closeEditModalFn);
+    cancelEditBtn.addEventListener("click", closeEditModalFn);
+    editModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === editModalBackdrop) closeEditModalFn();
+    });
+
+    document.getElementById("editKaryaForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!editingPost) return;
+
+      const editStatus = document.getElementById("editFormStatus");
+      const saveBtn = document.getElementById("saveEditBtn");
+      editStatus.className = "status-msg";
+      editStatus.textContent = "";
+
+      const penulis = document.getElementById("editNamaPengirim").value.trim();
+      const kategori = document.getElementById("editKategoriKarya").value;
+      const judul = document.getElementById("editJudulKarya").value.trim();
+      const ringkasan = document.getElementById("editRingkasanKarya").value.trim();
+      const isi = document.getElementById("editIsiKarya").value.trim();
+      const newFile = document.getElementById("editFileInput").files[0];
+      const removeOldOnly = document.getElementById("removeOldFileCheck").checked;
+
+      const fileError = validateSelectedFile(newFile);
+      if (fileError) {
+        editStatus.className = "status-msg error";
+        editStatus.textContent = fileError;
+        return;
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Menyimpan perubahan...";
+
+      try {
+        let finalFileUrl = editingPost.pdf_url || "";
+        const oldFileUrl = editingPost.pdf_url || "";
+
+        if (newFile) {
+          finalFileUrl = await uploadFileToStorage(newFile);
+        } else if (removeOldOnly) {
+          finalFileUrl = "";
+        }
+
+        const { data: updatedRows, error } = await sb
+          .from("mading_posts")
+          .update({
+            penulis,
+            kategori,
+            judul,
+            ringkasan,
+            isi,
+            pdf_url: finalFileUrl
+          })
+          .eq("id", editingPost.id)
+          .select();
+
+        if (error) throw error;
+        if (!updatedRows || updatedRows.length === 0) {
+          throw new Error(
+            "Database menolak perubahan. Pastikan SQL izin UPDATE untuk tabel mading_posts sudah dijalankan di Supabase."
+          );
+        }
+
+        if (oldFileUrl && (newFile || removeOldOnly)) {
+          await removeStorageFileByUrl(oldFileUrl);
+        }
+
+        closeEditModalFn();
+        await loadSupabasePosts();
+      } catch (err) {
+        editStatus.className = "status-msg error";
+        editStatus.textContent = "Gagal menyimpan perubahan: " + (err.message || "Terjadi kesalahan.");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Simpan Perubahan";
+      }
+    });
+
+    async function deletePost(post, btnEl) {
+      if (!verifyAdminPin(`menghapus "${post.judul}"`)) return;
 
       btnEl.disabled = true;
       btnEl.textContent = "Menghapus...";
@@ -787,18 +1069,10 @@
         let storageWarning = "";
 
         if (post.pdf_url) {
-          const marker = "/storage/v1/object/public/mading-pdfs/";
-          const idx = post.pdf_url.indexOf(marker);
-          if (idx !== -1) {
-            const filePath = decodeURIComponent(post.pdf_url.slice(idx + marker.length).split("?")[0]);
-            const { data: removedFiles, error: storageError } = await sb.storage
-              .from("mading-pdfs")
-              .remove([filePath]);
-
-            if (storageError || !removedFiles || removedFiles.length === 0) {
-              storageWarning =
-                "Karya berhasil dihapus dari mading, tetapi file di Storage belum ikut terhapus karena izin DELETE pada storage.objects belum aktif.";
-            }
+          const removed = await removeStorageFileByUrl(post.pdf_url);
+          if (!removed) {
+            storageWarning =
+              "Karya berhasil dihapus dari mading, tetapi file di Storage belum ikut terhapus karena izin DELETE pada storage.objects belum aktif.";
           }
         }
 
@@ -828,6 +1102,14 @@
     }
 
     grid.addEventListener("click", (e) => {
+      const editBtn = e.target.closest(".edit-btn");
+      if (editBtn) {
+        const id = editBtn.dataset.editId;
+        const post = allPosts.find((p) => String(p.id) === String(id));
+        if (post) openEditModal(post);
+        return;
+      }
+
       const delBtn = e.target.closest(".delete-btn");
       if (delBtn) {
         const id = delBtn.dataset.deleteId;
@@ -950,28 +1232,13 @@
       const judul = document.getElementById("judulKarya").value.trim();
       const ringkasan = document.getElementById("ringkasanKarya").value.trim();
       const isi = document.getElementById("isiKarya").value.trim();
-      const fileInput = document.getElementById("karyaFileInput");
-      const file = fileInput.files[0];
+      const file = document.getElementById("karyaFileInput").files[0];
 
-      if (file) {
-        const allowedExt = /\.(pdf|jpe?g|png|webp|gif|docx?)$/i.test(file.name);
-        const allowedMime =
-          file.type === "application/pdf" ||
-          file.type.startsWith("image/") ||
-          file.type === "application/msword" ||
-          file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
-
-        if (!allowedExt && !allowedMime) {
-          formStatus.className = "status-msg error";
-          formStatus.textContent = "Format file harus PDF, Foto (JPG/PNG/WEBP/GIF), atau Word (DOC/DOCX)!";
-          return;
-        }
-
-        if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
-          formStatus.className = "status-msg error";
-          formStatus.textContent = `Ukuran file maksimal ${MAX_FILE_SIZE_MB} MB.`;
-          return;
-        }
+      const fileError = validateSelectedFile(file);
+      if (fileError) {
+        formStatus.className = "status-msg error";
+        formStatus.textContent = fileError;
+        return;
       }
 
       submitBtn.disabled = true;
@@ -981,21 +1248,7 @@
         let fileUrl = "";
 
         if (file) {
-          const safeFileName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-          const { error: uploadError } = await sb.storage
-            .from("mading-pdfs")
-            .upload(safeFileName, file, {
-              contentType: file.type || "application/octet-stream",
-              upsert: false
-            });
-
-          if (uploadError) throw uploadError;
-
-          const { data: publicUrlData } = sb.storage
-            .from("mading-pdfs")
-            .getPublicUrl(safeFileName);
-
-          fileUrl = publicUrlData.publicUrl;
+          fileUrl = await uploadFileToStorage(file);
         }
 
         const { error: insertError } = await sb.from("mading_posts").insert([
