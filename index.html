@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mading Digital — Ikerahma</title>
-  <meta name="description" content="Portal Mading Digital Ikerahma — Terbuka untuk semua, update karya dan PDF secara otomatis." />
+  <meta name="description" content="Portal Mading Digital Ikerahma — Terbuka untuk semua, update karya PDF, Foto, dan Word secara otomatis." />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -235,12 +235,27 @@
       font-weight: 600;
     }
 
-    .tag-pdf {
-      background: #fef2f2;
-      color: var(--danger);
+    .tag-file {
       padding: 0.22rem 0.6rem;
       border-radius: 999px;
       font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .tag-pdf {
+      background: #fef2f2;
+      color: var(--danger);
+    }
+
+    .tag-foto {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .tag-word {
+      background: #eef2ff;
+      color: #3730a3;
     }
 
     .card h3 {
@@ -379,14 +394,14 @@
       border-color: var(--primary);
     }
 
-    .pdf-drop {
+    .file-drop {
       border: 2px dashed #cbd5e1;
       background: #f8fafc;
       border-radius: 12px;
       padding: 1.15rem;
     }
 
-    .pdf-hint {
+    .file-hint {
       font-size: 0.83rem;
       color: var(--muted);
       margin-top: 0.4rem;
@@ -440,7 +455,7 @@
 
     .modal {
       background: var(--surface);
-      max-width: 760px;
+      max-width: 780px;
       width: 100%;
       border-radius: var(--radius);
       padding: 1.75rem;
@@ -467,12 +482,22 @@
       cursor: pointer;
     }
 
-    .modal-pdf-frame {
+    .modal-file-frame {
       width: 100%;
       height: 480px;
       border: 1px solid var(--border);
       border-radius: 10px;
       margin-top: 1rem;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 1rem;
+      background: #f8fafc;
     }
 
     footer {
@@ -497,7 +522,7 @@
     <div class="container">
       <span class="badge-top">Terbuka untuk Semua • Update Otomatis</span>
       <h1>Mading Digital Ikerahma</h1>
-      <p>Ruang informasi, karya tulis, dan publikasi PDF bersama. Karya yang dikirim langsung terbit otomatis di papan mading!</p>
+      <p>Ruang informasi, karya tulis, foto, PDF, dan dokumen Word bersama. Karya yang dikirim langsung terbit otomatis di papan mading!</p>
       <div class="hero-actions">
         <a href="#daftar-mading" class="btn btn-outline-light">
           Lihat Papan Mading
@@ -530,7 +555,7 @@
     <section id="kirim-karya" class="submit-section">
       <div class="section-header">
         <h2>Kirim & Terbitkan Karya ke Mading</h2>
-        <p>Isi data di bawah (bisa lampirkan file <strong>PDF</strong> atau tulis langsung), lalu tekan <strong>Enter</strong> atau klik <strong>Kirim</strong>—karya langsung muncul otomatis di papan mading!</p>
+        <p>Isi data di bawah (bisa lampirkan <strong>PDF, Foto, atau Word</strong> maupun tulis langsung), lalu tekan <strong>Enter</strong> atau klik <strong>Kirim</strong>—karya langsung terbit otomatis!</p>
       </div>
 
       <form id="karyaForm">
@@ -543,7 +568,7 @@
           <div class="form-group">
             <label for="kategoriKarya">Kategori *</label>
             <select id="kategoriKarya" required>
-              <option value="Karya">Karya (Puisi / Cerpen / Poster PDF)</option>
+              <option value="Karya">Karya (Puisi / Cerpen / Poster / Foto)</option>
               <option value="Artikel">Artikel / Opini</option>
               <option value="Pengumuman">Pengumuman</option>
               <option value="Agenda">Agenda / Kegiatan</option>
@@ -561,15 +586,21 @@
           </div>
 
           <div class="form-group full">
-            <label for="isiKarya">Isi Tulisan Lengkap (Opsional jika melampirkan PDF)</label>
+            <label for="isiKarya">Isi Tulisan Lengkap (Opsional jika melampirkan file)</label>
             <textarea id="isiKarya" rows="4" placeholder="Tulis artikel/puisi/pengumuman di sini..."></textarea>
           </div>
 
           <div class="form-group full">
-            <label for="pdfFileInput">Upload File PDF Karya (Opsional)</label>
-            <div class="pdf-drop">
-              <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" />
-              <p class="pdf-hint">Format yang didukung: <strong>.PDF</strong> (maksimal 10 MB). Setelah klik Kirim, PDF langsung bisa dibaca semua orang di mading.</p>
+            <label for="karyaFileInput">Upload File Karya (Opsional: PDF, Foto, atau Word)</label>
+            <div class="file-drop">
+              <input
+                type="file"
+                id="karyaFileInput"
+                accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.doc,.docx,application/pdf,image/*,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              />
+              <p class="file-hint">
+                Mendukung <strong>PDF</strong>, <strong>Foto (JPG/PNG/WEBP/GIF)</strong>, dan <strong>Word (DOC/DOCX)</strong> — maksimal <strong>100 MB</strong>.
+              </p>
             </div>
           </div>
         </div>
@@ -600,7 +631,7 @@
       </div>
       <p id="modalMeta" style="color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem;"></p>
       <div id="modalBody" style="white-space: pre-line; font-size: 0.98rem;"></div>
-      <div id="modalPdfArea"></div>
+      <div id="modalFileArea"></div>
     </div>
   </div>
 
@@ -612,6 +643,7 @@
     const SUPABASE_URL = "https://elfvpbvjlrfpbdiclphz.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_JKoLKOJVJj2oAA63U0x_6g_HhMGKlyA";
     const ADMIN_PIN = "160803";
+    const MAX_FILE_SIZE_MB = 100;
 
     const defaultPosts = [
       {
@@ -620,8 +652,8 @@
         judul: "Selamat Datang di Portal Mading Digital Ikerahma",
         tanggal: "Utama",
         penulis: "Redaksi Mading",
-        ringkasan: "Portal ini terhubung otomatis ke database. Siapa saja bisa mengirim tulisan atau PDF dan langsung terbit di halaman ini.",
-        isi: "Selamat datang di website resmi Mading Digital Ikerahma!\n\nGunakan form di bagian bawah untuk mengirim artikel, puisi, pengumuman, maupun file PDF. Begitu dikirim, karya langsung tampil di papan mading ini.",
+        ringkasan: "Portal ini terhubung otomatis ke database. Siapa saja bisa mengirim tulisan, foto, PDF, maupun Word dan langsung terbit di halaman ini.",
+        isi: "Selamat datang di website resmi Mading Digital Ikerahma!\n\nGunakan form di bagian bawah untuk mengirim artikel, puisi, pengumuman, foto, PDF, atau dokumen Word. Begitu dikirim, karya langsung tampil di papan mading ini.",
         pdf_url: ""
       }
     ];
@@ -658,6 +690,33 @@
       });
     }
 
+    function getFileType(url) {
+      if (!url) return "";
+      const clean = url.split("?")[0].toLowerCase();
+      if (clean.endsWith(".pdf")) return "pdf";
+      if (/\.(jpg|jpeg|png|webp|gif)$/.test(clean)) return "image";
+      if (/\.(doc|docx)$/.test(clean)) return "word";
+      return "file";
+    }
+
+    function getFileBadgeHtml(url) {
+      const type = getFileType(url);
+      if (type === "pdf") return '<span class="tag-file tag-pdf">PDF</span>';
+      if (type === "image") return '<span class="tag-file tag-foto">FOTO</span>';
+      if (type === "word") return '<span class="tag-file tag-word">WORD</span>';
+      if (type === "file") return '<span class="tag-file">FILE</span>';
+      return "";
+    }
+
+    function getReadLabel(url) {
+      const type = getFileType(url);
+      if (type === "pdf") return "Baca PDF →";
+      if (type === "image") return "Lihat Foto →";
+      if (type === "word") return "Buka Word →";
+      if (type === "file") return "Buka File →";
+      return "Baca →";
+    }
+
     function renderPosts() {
       const keyword = searchInput.value.trim().toLowerCase();
       const filtered = allPosts.filter((post) => {
@@ -682,7 +741,7 @@
               <div class="card-meta">
                 <div class="tag-wrap">
                   <span class="tag">${escapeHtml(post.kategori)}</span>
-                  ${post.pdf_url ? '<span class="tag-pdf">PDF</span>' : ""}
+                  ${getFileBadgeHtml(post.pdf_url)}
                 </div>
                 <span>${escapeHtml(post.tanggal || formatTanggal(post.created_at))}</span>
               </div>
@@ -693,7 +752,7 @@
               <span>Oleh: ${escapeHtml(post.penulis)}</span>
               <div class="card-actions">
                 <button class="read-btn" data-post-id="${escapeHtml(post.id)}">
-                  ${post.pdf_url ? "Baca PDF →" : "Baca →"}
+                  ${getReadLabel(post.pdf_url)}
                 </button>
                 ${
                   String(post.id) !== "default-1"
@@ -710,44 +769,59 @@
 
     async function deletePost(post, btnEl) {
       if (ADMIN_PIN.trim()) {
-        const inputPin = prompt("Masukkan PIN Admin untuk menghapus karya ini:");
+        const inputPin = prompt(`Masukkan PIN Admin untuk menghapus "${post.judul}":`);
         if (inputPin === null) return;
         if (inputPin.trim() !== ADMIN_PIN.trim()) {
           alert("PIN salah! Karya tidak dihapus.");
           return;
         }
+      } else {
+        const yakin = confirm(`Yakin ingin menghapus karya "${post.judul}"?`);
+        if (!yakin) return;
       }
-
-      const yakin = confirm(`Yakin ingin menghapus karya "${post.judul}"?`);
-      if (!yakin) return;
 
       btnEl.disabled = true;
       btnEl.textContent = "Menghapus...";
 
       try {
-        const { error } = await sb
-          .from("mading_posts")
-          .delete()
-          .eq("id", post.id);
-
-        if (error) throw error;
+        let storageWarning = "";
 
         if (post.pdf_url) {
-          try {
-            const marker = "/storage/v1/object/public/mading-pdfs/";
-            const idx = post.pdf_url.indexOf(marker);
-            if (idx !== -1) {
-              const filePath = decodeURIComponent(post.pdf_url.slice(idx + marker.length));
-              await sb.storage.from("mading-pdfs").remove([filePath]);
+          const marker = "/storage/v1/object/public/mading-pdfs/";
+          const idx = post.pdf_url.indexOf(marker);
+          if (idx !== -1) {
+            const filePath = decodeURIComponent(post.pdf_url.slice(idx + marker.length).split("?")[0]);
+            const { data: removedFiles, error: storageError } = await sb.storage
+              .from("mading-pdfs")
+              .remove([filePath]);
+
+            if (storageError || !removedFiles || removedFiles.length === 0) {
+              storageWarning =
+                "Karya berhasil dihapus dari mading, tetapi file di Storage belum ikut terhapus karena izin DELETE pada storage.objects belum aktif.";
             }
-          } catch (_) {
-            // Tetap lanjut jika policy delete storage belum diaktifkan
           }
         }
 
+        const { data: deletedRows, error } = await sb
+          .from("mading_posts")
+          .delete()
+          .eq("id", post.id)
+          .select();
+
+        if (error) throw error;
+
+        if (!deletedRows || deletedRows.length === 0) {
+          throw new Error(
+            "Database menolak penghapusan. Pastikan SQL izin DELETE untuk tabel mading_posts sudah dijalankan di Supabase."
+          );
+        }
+
         await loadSupabasePosts();
+        if (storageWarning) {
+          alert(storageWarning);
+        }
       } catch (err) {
-        alert("Gagal menghapus karya: " + (err.message || "Pastikan izin DELETE sudah aktif di Supabase."));
+        alert("Gagal menghapus karya: " + (err.message || "Terjadi kesalahan."));
         btnEl.disabled = false;
         btnEl.textContent = "Hapus";
       }
@@ -774,26 +848,54 @@
         `${post.penulis} • ${post.tanggal || formatTanggal(post.created_at)}`;
       document.getElementById("modalBody").textContent = post.isi || post.ringkasan || "";
 
-      const pdfArea = document.getElementById("modalPdfArea");
-      pdfArea.innerHTML = "";
+      const fileArea = document.getElementById("modalFileArea");
+      fileArea.innerHTML = "";
 
       if (post.pdf_url && post.pdf_url.trim()) {
         const cleanUrl = post.pdf_url.trim();
+        const fileType = getFileType(cleanUrl);
+
         const link = document.createElement("a");
         link.href = cleanUrl;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.className = "btn btn-primary";
         link.style.marginTop = "1rem";
-        link.textContent = "Buka / Unduh PDF ↗";
 
-        const frame = document.createElement("iframe");
-        frame.src = cleanUrl;
-        frame.className = "modal-pdf-frame";
-        frame.title = "Dokumen PDF " + post.judul;
-
-        pdfArea.appendChild(link);
-        pdfArea.appendChild(frame);
+        if (fileType === "image") {
+          link.textContent = "Buka / Unduh Foto ↗";
+          const img = document.createElement("img");
+          img.src = cleanUrl;
+          img.alt = post.judul;
+          img.className = "modal-img";
+          fileArea.appendChild(link);
+          fileArea.appendChild(img);
+        } else if (fileType === "word") {
+          link.textContent = "Unduh Dokumen Word ↗";
+          const note = document.createElement("p");
+          note.style.fontSize = "0.85rem";
+          note.style.color = "var(--muted)";
+          note.style.marginTop = "0.6rem";
+          note.textContent = "Pratinjau dokumen Word di bawah. Jika tidak muncul, klik tombol Unduh Dokumen Word di atas.";
+          const frame = document.createElement("iframe");
+          frame.src = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(cleanUrl)}`;
+          frame.className = "modal-file-frame";
+          frame.title = "Dokumen Word " + post.judul;
+          fileArea.appendChild(link);
+          fileArea.appendChild(note);
+          fileArea.appendChild(frame);
+        } else if (fileType === "pdf") {
+          link.textContent = "Buka / Unduh PDF ↗";
+          const frame = document.createElement("iframe");
+          frame.src = cleanUrl;
+          frame.className = "modal-file-frame";
+          frame.title = "Dokumen PDF " + post.judul;
+          fileArea.appendChild(link);
+          fileArea.appendChild(frame);
+        } else {
+          link.textContent = "Buka / Unduh File ↗";
+          fileArea.appendChild(link);
+        }
       }
 
       modalBackdrop.classList.add("open");
@@ -825,7 +927,7 @@
 
         allPosts = [...(data || []), ...defaultPosts];
         setupNotice.innerHTML =
-          '<strong>Terhubung Otomatis (Supabase):</strong> Semua karya yang dikirim lewat formulir di atas langsung masuk database dan tampil untuk seluruh pengunjung.';
+          '<strong>Terhubung Otomatis (Supabase):</strong> Semua karya (tulisan, PDF, Foto, Word) yang dikirim lewat formulir di atas langsung masuk database dan tampil untuk seluruh pengunjung.';
         renderPosts();
       } catch (err) {
         setupNotice.innerHTML =
@@ -848,19 +950,26 @@
       const judul = document.getElementById("judulKarya").value.trim();
       const ringkasan = document.getElementById("ringkasanKarya").value.trim();
       const isi = document.getElementById("isiKarya").value.trim();
-      const fileInput = document.getElementById("pdfFileInput");
+      const fileInput = document.getElementById("karyaFileInput");
       const file = fileInput.files[0];
 
       if (file) {
-        const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-        if (!isPdf) {
+        const allowedExt = /\.(pdf|jpe?g|png|webp|gif|docx?)$/i.test(file.name);
+        const allowedMime =
+          file.type === "application/pdf" ||
+          file.type.startsWith("image/") ||
+          file.type === "application/msword" ||
+          file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+        if (!allowedExt && !allowedMime) {
           formStatus.className = "status-msg error";
-          formStatus.textContent = "File lampiran harus berformat .PDF!";
+          formStatus.textContent = "Format file harus PDF, Foto (JPG/PNG/WEBP/GIF), atau Word (DOC/DOCX)!";
           return;
         }
-        if (file.size > 10 * 1024 * 1024) {
+
+        if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
           formStatus.className = "status-msg error";
-          formStatus.textContent = "Ukuran file PDF maksimal 10 MB.";
+          formStatus.textContent = `Ukuran file maksimal ${MAX_FILE_SIZE_MB} MB.`;
           return;
         }
       }
@@ -869,14 +978,14 @@
       submitBtn.textContent = "Sedang mengirim & menerbitkan...";
 
       try {
-        let pdfUrl = "";
+        let fileUrl = "";
 
         if (file) {
           const safeFileName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
           const { error: uploadError } = await sb.storage
             .from("mading-pdfs")
             .upload(safeFileName, file, {
-              contentType: "application/pdf",
+              contentType: file.type || "application/octet-stream",
               upsert: false
             });
 
@@ -886,7 +995,7 @@
             .from("mading-pdfs")
             .getPublicUrl(safeFileName);
 
-          pdfUrl = publicUrlData.publicUrl;
+          fileUrl = publicUrlData.publicUrl;
         }
 
         const { error: insertError } = await sb.from("mading_posts").insert([
@@ -896,7 +1005,7 @@
             penulis,
             ringkasan,
             isi,
-            pdf_url: pdfUrl
+            pdf_url: fileUrl
           }
         ]);
 
