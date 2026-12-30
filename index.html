@@ -135,37 +135,13 @@
       background: var(--primary-dark);
     }
 
-    .link-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 1.35rem 1.5rem;
-      margin: -1.5rem auto 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .link-card h2 {
-      font-size: 1.1rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .link-card p {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
     .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 0.85rem;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1.5rem;
+      margin: 2.25rem 0 1.5rem;
     }
 
     .tabs {
@@ -282,10 +258,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
       border-top: 1px solid var(--border);
       padding-top: 0.85rem;
       font-size: 0.85rem;
       color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
     }
 
     .read-btn {
@@ -299,6 +283,27 @@
 
     .read-btn:hover {
       text-decoration: underline;
+    }
+
+    .delete-btn {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .delete-btn:hover {
+      background: #fee2e2;
+    }
+
+    .delete-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .empty-state {
@@ -479,12 +484,6 @@
       background: var(--surface);
     }
 
-    footer a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
     @media (max-width: 680px) {
       .form-grid {
         grid-template-columns: 1fr;
@@ -500,10 +499,10 @@
       <h1>Mading Digital Ikerahma</h1>
       <p>Ruang informasi, karya tulis, dan publikasi PDF bersama. Karya yang dikirim langsung terbit otomatis di papan mading!</p>
       <div class="hero-actions">
-        <a href="https://bit.ly/MadingDigital_Ikerahma" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
-          Buka Mading Digital Asli ↗
+        <a href="#daftar-mading" class="btn btn-outline-light">
+          Lihat Papan Mading
         </a>
-        <a href="#kirim-karya" class="btn btn-outline-light">
+        <a href="#kirim-karya" class="btn btn-accent">
           + Kirim Karya Sekarang
         </a>
       </div>
@@ -511,16 +510,6 @@
   </header>
 
   <main class="container">
-    <section class="link-card">
-      <div>
-        <h2>Akses Langsung Dokumen / Media Utama</h2>
-        <p>Tautan resmi: <strong>https://bit.ly/MadingDigital_Ikerahma</strong></p>
-      </div>
-      <a href="https://bit.ly/MadingDigital_Ikerahma" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        Kunjungi Tautan ↗
-      </a>
-    </section>
-
     <section id="daftar-mading" class="controls">
       <div class="tabs" id="categoryTabs">
         <button class="tab-btn active" data-category="Semua">Semua</button>
@@ -616,15 +605,13 @@
   </div>
 
   <footer>
-    <p>
-      © <span id="year"></span> Mading Digital Ikerahma •
-      <a href="https://bit.ly/MadingDigital_Ikerahma" target="_blank" rel="noopener noreferrer">Tautan Utama</a>
-    </p>
+    <p>© <span id="year"></span> Mading Digital Ikerahma</p>
   </footer>
 
   <script>
     const SUPABASE_URL = "https://elfvpbvjlrfpbdiclphz.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_JKoLKOJVJj2oAA63U0x_6g_HhMGKlyA";
+    const ADMIN_PIN = "160803";
 
     const defaultPosts = [
       {
@@ -704,9 +691,16 @@
             </div>
             <div class="card-footer">
               <span>Oleh: ${escapeHtml(post.penulis)}</span>
-              <button class="read-btn" data-post-id="${escapeHtml(post.id)}">
-                ${post.pdf_url ? "Baca PDF →" : "Baca selengkapnya →"}
-              </button>
+              <div class="card-actions">
+                <button class="read-btn" data-post-id="${escapeHtml(post.id)}">
+                  ${post.pdf_url ? "Baca PDF →" : "Baca →"}
+                </button>
+                ${
+                  String(post.id) !== "default-1"
+                    ? `<button class="delete-btn" data-delete-id="${escapeHtml(post.id)}">Hapus</button>`
+                    : ""
+                }
+              </div>
             </div>
           </article>
         `
@@ -714,7 +708,60 @@
         .join("");
     }
 
+    async function deletePost(post, btnEl) {
+      if (ADMIN_PIN.trim()) {
+        const inputPin = prompt("Masukkan PIN Admin untuk menghapus karya ini:");
+        if (inputPin === null) return;
+        if (inputPin.trim() !== ADMIN_PIN.trim()) {
+          alert("PIN salah! Karya tidak dihapus.");
+          return;
+        }
+      }
+
+      const yakin = confirm(`Yakin ingin menghapus karya "${post.judul}"?`);
+      if (!yakin) return;
+
+      btnEl.disabled = true;
+      btnEl.textContent = "Menghapus...";
+
+      try {
+        const { error } = await sb
+          .from("mading_posts")
+          .delete()
+          .eq("id", post.id);
+
+        if (error) throw error;
+
+        if (post.pdf_url) {
+          try {
+            const marker = "/storage/v1/object/public/mading-pdfs/";
+            const idx = post.pdf_url.indexOf(marker);
+            if (idx !== -1) {
+              const filePath = decodeURIComponent(post.pdf_url.slice(idx + marker.length));
+              await sb.storage.from("mading-pdfs").remove([filePath]);
+            }
+          } catch (_) {
+            // Tetap lanjut jika policy delete storage belum diaktifkan
+          }
+        }
+
+        await loadSupabasePosts();
+      } catch (err) {
+        alert("Gagal menghapus karya: " + (err.message || "Pastikan izin DELETE sudah aktif di Supabase."));
+        btnEl.disabled = false;
+        btnEl.textContent = "Hapus";
+      }
+    }
+
     grid.addEventListener("click", (e) => {
+      const delBtn = e.target.closest(".delete-btn");
+      if (delBtn) {
+        const id = delBtn.dataset.deleteId;
+        const post = allPosts.find((p) => String(p.id) === String(id));
+        if (post) deletePost(post, delBtn);
+        return;
+      }
+
       const btn = e.target.closest(".read-btn");
       if (!btn) return;
       const id = btn.dataset.postId;
