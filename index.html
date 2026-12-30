@@ -204,6 +204,7 @@
       margin-bottom: 3rem;
     }
 
+    /* Kartu Putih Default (PDF, Word, Tulisan) */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -218,6 +219,52 @@
 
     .card:hover {
       transform: translateY(-3px);
+    }
+
+    /* Kartu Khusus Foto: Langsung Menampilkan Gambar */
+    .card.card-photo {
+      padding: 0;
+      overflow: hidden;
+      background: #0f172a;
+      border: none;
+    }
+
+    .card-photo-media {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .card-photo-bar {
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      padding: 0.7rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .card-photo-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-photo-bar .card-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 0.5rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.8rem;
+    }
+
+    .card-photo-bar .read-btn {
+      color: #93c5fd;
     }
 
     .card-meta {
@@ -255,11 +302,6 @@
     .tag-pdf {
       background: #fef2f2;
       color: var(--danger);
-    }
-
-    .tag-foto {
-      background: #ecfdf5;
-      color: #047857;
     }
 
     .tag-word {
@@ -533,7 +575,7 @@
 
     .modal-img {
       width: 100%;
-      max-height: 520px;
+      max-height: 540px;
       object-fit: contain;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -622,8 +664,8 @@
           </div>
 
           <div class="form-group full">
-            <label for="ringkasanKarya">Ringkasan Singkat *</label>
-            <input type="text" id="ringkasanKarya" placeholder="1–2 kalimat penjelasan singkat tentang karya ini..." required />
+            <label for="ringkasanKarya">Ringkasan Singkat (Opsional untuk Foto)</label>
+            <input type="text" id="ringkasanKarya" placeholder="1–2 kalimat penjelasan singkat tentang karya ini..." />
           </div>
 
           <div class="form-group full">
@@ -712,8 +754,8 @@
           </div>
 
           <div class="form-group full">
-            <label for="editRingkasanKarya">Ringkasan Singkat *</label>
-            <input type="text" id="editRingkasanKarya" required />
+            <label for="editRingkasanKarya">Ringkasan Singkat</label>
+            <input type="text" id="editRingkasanKarya" />
           </div>
 
           <div class="form-group full">
@@ -820,7 +862,6 @@
     function getFileBadgeHtml(url) {
       const type = getFileType(url);
       if (type === "pdf") return '<span class="tag-file tag-pdf">PDF</span>';
-      if (type === "image") return '<span class="tag-file tag-foto">FOTO</span>';
       if (type === "word") return '<span class="tag-file tag-word">WORD</span>';
       if (type === "file") return '<span class="tag-file">FILE</span>';
       return "";
@@ -829,7 +870,7 @@
     function getReadLabel(url) {
       const type = getFileType(url);
       if (type === "pdf") return "Baca PDF →";
-      if (type === "image") return "Lihat Foto →";
+      if (type === "image") return "Lihat →";
       if (type === "word") return "Buka Word →";
       if (type === "file") return "Buka File →";
       return "Baca →";
@@ -910,37 +951,66 @@
       }
 
       grid.innerHTML = filtered
-        .map(
-          (post) => `
-          <article class="card">
-            <div>
-              <div class="card-meta">
-                <div class="tag-wrap">
-                  <span class="tag">${escapeHtml(post.kategori)}</span>
-                  ${getFileBadgeHtml(post.pdf_url)}
+        .map((post) => {
+          const fileType = getFileType(post.pdf_url);
+
+          // Jika berupa Foto: tampilkan langsung gambar fotonya di kartu
+          if (fileType === "image") {
+            return `
+              <article class="card card-photo">
+                <img
+                  src="${escapeHtml(post.pdf_url)}"
+                  alt="${escapeHtml(post.judul)}"
+                  class="card-photo-media"
+                  data-post-id="${escapeHtml(post.id)}"
+                  loading="lazy"
+                />
+                <div class="card-photo-bar">
+                  <div class="card-photo-title" title="${escapeHtml(post.judul)}">${escapeHtml(post.judul)}</div>
+                  <div class="card-footer">
+                    <span>Oleh: ${escapeHtml(post.penulis)}</span>
+                    <div class="card-actions">
+                      <button class="read-btn" data-post-id="${escapeHtml(post.id)}">Lihat →</button>
+                      <button class="edit-btn" data-edit-id="${escapeHtml(post.id)}">Edit</button>
+                      <button class="delete-btn" data-delete-id="${escapeHtml(post.id)}">Hapus</button>
+                    </div>
+                  </div>
                 </div>
-                <span>${escapeHtml(post.tanggal || formatTanggal(post.created_at))}</span>
+              </article>
+            `;
+          }
+
+          // Jika PDF, Word, atau tulisan biasa: tampilkan kartu putih dengan tulisan
+          return `
+            <article class="card">
+              <div>
+                <div class="card-meta">
+                  <div class="tag-wrap">
+                    <span class="tag">${escapeHtml(post.kategori)}</span>
+                    ${getFileBadgeHtml(post.pdf_url)}
+                  </div>
+                  <span>${escapeHtml(post.tanggal || formatTanggal(post.created_at))}</span>
+                </div>
+                <h3>${escapeHtml(post.judul)}</h3>
+                <p>${escapeHtml(post.ringkasan)}</p>
               </div>
-              <h3>${escapeHtml(post.judul)}</h3>
-              <p>${escapeHtml(post.ringkasan)}</p>
-            </div>
-            <div class="card-footer">
-              <span>Oleh: ${escapeHtml(post.penulis)}</span>
-              <div class="card-actions">
-                <button class="read-btn" data-post-id="${escapeHtml(post.id)}">
-                  ${getReadLabel(post.pdf_url)}
-                </button>
-                ${
-                  String(post.id) !== "default-1"
-                    ? `<button class="edit-btn" data-edit-id="${escapeHtml(post.id)}">Edit</button>
-                       <button class="delete-btn" data-delete-id="${escapeHtml(post.id)}">Hapus</button>`
-                    : ""
-                }
+              <div class="card-footer">
+                <span>Oleh: ${escapeHtml(post.penulis)}</span>
+                <div class="card-actions">
+                  <button class="read-btn" data-post-id="${escapeHtml(post.id)}">
+                    ${getReadLabel(post.pdf_url)}
+                  </button>
+                  ${
+                    String(post.id) !== "default-1"
+                      ? `<button class="edit-btn" data-edit-id="${escapeHtml(post.id)}">Edit</button>
+                         <button class="delete-btn" data-delete-id="${escapeHtml(post.id)}">Hapus</button>`
+                      : ""
+                  }
+                </div>
               </div>
-            </div>
-          </article>
-        `
-        )
+            </article>
+          `;
+        })
         .join("");
     }
 
@@ -999,7 +1069,7 @@
       const penulis = document.getElementById("editNamaPengirim").value.trim();
       const kategori = document.getElementById("editKategoriKarya").value;
       const judul = document.getElementById("editJudulKarya").value.trim();
-      const ringkasan = document.getElementById("editRingkasanKarya").value.trim();
+      const ringkasan = document.getElementById("editRingkasanKarya").value.trim() || "-";
       const isi = document.getElementById("editIsiKarya").value.trim();
       const newFile = document.getElementById("editFileInput").files[0];
       const removeOldOnly = document.getElementById("removeOldFileCheck").checked;
@@ -1118,9 +1188,9 @@
         return;
       }
 
-      const btn = e.target.closest(".read-btn");
-      if (!btn) return;
-      const id = btn.dataset.postId;
+      const trigger = e.target.closest("[data-post-id]");
+      if (!trigger) return;
+      const id = trigger.dataset.postId;
       const post = allPosts.find((p) => String(p.id) === String(id));
       if (!post) return;
 
@@ -1128,7 +1198,7 @@
       document.getElementById("modalTitle").textContent = post.judul;
       document.getElementById("modalMeta").textContent =
         `${post.penulis} • ${post.tanggal || formatTanggal(post.created_at)}`;
-      document.getElementById("modalBody").textContent = post.isi || post.ringkasan || "";
+      document.getElementById("modalBody").textContent = post.isi || (post.ringkasan !== "-" ? post.ringkasan : "");
 
       const fileArea = document.getElementById("modalFileArea");
       fileArea.innerHTML = "";
@@ -1230,7 +1300,7 @@
       const penulis = document.getElementById("namaPengirim").value.trim();
       const kategori = document.getElementById("kategoriKarya").value;
       const judul = document.getElementById("judulKarya").value.trim();
-      const ringkasan = document.getElementById("ringkasanKarya").value.trim();
+      const ringkasanInput = document.getElementById("ringkasanKarya").value.trim();
       const isi = document.getElementById("isiKarya").value.trim();
       const file = document.getElementById("karyaFileInput").files[0];
 
@@ -1240,6 +1310,8 @@
         formStatus.textContent = fileError;
         return;
       }
+
+      const ringkasan = ringkasanInput || (file ? "Lampiran karya" : "-");
 
       submitBtn.disabled = true;
       submitBtn.textContent = "Sedang mengirim & menerbitkan...";
