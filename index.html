@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mading Digital — Ikerahma</title>
-  <meta name="description" content="Portal Mading Digital Ikerahma — Terbuka untuk semua, update karya PDF, Foto, dan Word secara otomatis." />
+  <meta name="description" content="Portal Mading Digital Ikerahma — Terbuka untuk semua, update karya PDF, Foto, Word, dan PPT secara otomatis." />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -204,7 +205,7 @@
       margin-bottom: 3rem;
     }
 
-    /* Kartu Putih Default (PDF, Word, Tulisan) */
+    /* Kartu Putih Default (Word, PPT, Tulisan) */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -221,33 +222,74 @@
       transform: translateY(-3px);
     }
 
-    /* Kartu Khusus Foto: Langsung Menampilkan Gambar */
-    .card.card-photo {
+    /* Kartu Visual (Foto & Cover PDF) */
+    .card.card-visual {
       padding: 0;
       overflow: hidden;
       background: #0f172a;
       border: none;
+      position: relative;
     }
 
-    .card-photo-media {
+    .card-visual-wrap {
+      position: relative;
       width: 100%;
-      height: 270px;
-      object-fit: cover;
-      display: block;
+      height: 280px;
+      background: #1e293b;
       cursor: pointer;
-      flex: 1;
+      overflow: hidden;
     }
 
-    .card-photo-bar {
-      background: rgba(15, 23, 42, 0.92);
+    .card-visual-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .card-pdf-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      padding: 1rem;
+      text-align: center;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+    }
+
+    .card-visual-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(15, 23, 42, 0.8);
       color: #fff;
-      padding: 0.7rem 1rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-visual-badge.pdf-badge {
+      background: rgba(220, 38, 38, 0.9);
+    }
+
+    .card-visual-bar {
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      padding: 0.75rem 1rem;
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
     }
 
-    .card-photo-title {
+    .card-visual-title {
       font-size: 0.95rem;
       font-weight: 700;
       color: #fff;
@@ -256,14 +298,14 @@
       text-overflow: ellipsis;
     }
 
-    .card-photo-bar .card-footer {
+    .card-visual-bar .card-footer {
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       padding-top: 0.5rem;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.82);
       font-size: 0.8rem;
     }
 
-    .card-photo-bar .read-btn {
+    .card-visual-bar .read-btn {
       color: #93c5fd;
     }
 
@@ -299,14 +341,14 @@
       color: #334155;
     }
 
-    .tag-pdf {
-      background: #fef2f2;
-      color: var(--danger);
-    }
-
     .tag-word {
       background: #eef2ff;
       color: #3730a3;
+    }
+
+    .tag-ppt {
+      background: #fff7ed;
+      color: #c2410c;
     }
 
     .card h3 {
@@ -605,7 +647,7 @@
     <div class="container">
       <span class="badge-top">Terbuka untuk Semua • Update Otomatis</span>
       <h1>Mading Digital Ikerahma</h1>
-      <p>Ruang informasi, karya tulis, foto, PDF, dan dokumen Word bersama. Karya yang dikirim langsung terbit otomatis di papan mading!</p>
+      <p>Ruang informasi, karya tulis, foto, PDF, Word, dan PPT bersama. Karya yang dikirim langsung terbit otomatis di papan mading!</p>
       <div class="hero-actions">
         <a href="#daftar-mading" class="btn btn-outline-light">
           Lihat Papan Mading
@@ -638,7 +680,7 @@
     <section id="kirim-karya" class="submit-section">
       <div class="section-header">
         <h2>Kirim & Terbitkan Karya ke Mading</h2>
-        <p>Isi data di bawah (bisa lampirkan <strong>PDF, Foto, atau Word</strong> maupun tulis langsung), lalu tekan <strong>Enter</strong> atau klik <strong>Kirim</strong>—karya langsung terbit otomatis!</p>
+        <p>Isi data di bawah (bisa lampirkan <strong>PDF, Foto, Word, atau PPT</strong> maupun tulis langsung), lalu tekan <strong>Enter</strong> atau klik <strong>Kirim</strong>—karya langsung terbit otomatis!</p>
       </div>
 
       <form id="karyaForm">
@@ -664,7 +706,7 @@
           </div>
 
           <div class="form-group full">
-            <label for="ringkasanKarya">Ringkasan Singkat (Opsional untuk Foto)</label>
+            <label for="ringkasanKarya">Ringkasan Singkat (Opsional untuk Foto / PDF)</label>
             <input type="text" id="ringkasanKarya" placeholder="1–2 kalimat penjelasan singkat tentang karya ini..." />
           </div>
 
@@ -674,15 +716,15 @@
           </div>
 
           <div class="form-group full">
-            <label for="karyaFileInput">Upload File Karya (Opsional: PDF, Foto, atau Word)</label>
+            <label for="karyaFileInput">Upload File Karya (Opsional: PDF, Foto, Word, atau PPT)</label>
             <div class="file-drop">
               <input
                 type="file"
                 id="karyaFileInput"
-                accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.doc,.docx,application/pdf,image/*,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.doc,.docx,.ppt,.pptx,application/pdf,image/*,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
               />
               <p class="file-hint">
-                Mendukung <strong>PDF</strong>, <strong>Foto (JPG/PNG/WEBP/GIF)</strong>, dan <strong>Word (DOC/DOCX)</strong> — maksimal <strong>100 MB</strong>.
+                Mendukung <strong>PDF</strong>, <strong>Foto (JPG/PNG/WEBP/GIF)</strong>, <strong>Word (DOC/DOCX)</strong>, dan <strong>PowerPoint (PPT/PPTX)</strong> — maksimal <strong>100 MB</strong>.
               </p>
             </div>
           </div>
@@ -764,13 +806,13 @@
           </div>
 
           <div class="form-group full">
-            <label for="editFileInput">Ganti File Lampiran (Opsional: PDF, Foto, atau Word)</label>
+            <label for="editFileInput">Ganti File Lampiran (Opsional: PDF, Foto, Word, atau PPT)</label>
             <div class="file-drop">
               <p id="currentFileInfo" class="file-hint" style="margin-top: 0; margin-bottom: 0.5rem; font-weight: 600;"></p>
               <input
                 type="file"
                 id="editFileInput"
-                accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.doc,.docx,application/pdf,image/*,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.doc,.docx,.ppt,.pptx,application/pdf,image/*,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
               />
               <p class="file-hint">Biarkan kosong jika tidak ingin mengganti file yang sudah ada (maksimal 100 MB).</p>
               <label class="checkbox-row" id="removeOldFileWrap" style="display: none;">
@@ -801,6 +843,11 @@
     const ADMIN_PIN = "160803";
     const MAX_FILE_SIZE_MB = 100;
 
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
     const defaultPosts = [
       {
         id: "default-1",
@@ -808,8 +855,8 @@
         judul: "Selamat Datang di Portal Mading Digital Ikerahma",
         tanggal: "Utama",
         penulis: "Redaksi Mading",
-        ringkasan: "Portal ini terhubung otomatis ke database. Siapa saja bisa mengirim tulisan, foto, PDF, maupun Word dan langsung terbit di halaman ini.",
-        isi: "Selamat datang di website resmi Mading Digital Ikerahma!\n\nGunakan form di bagian bawah untuk mengirim artikel, puisi, pengumuman, foto, PDF, atau dokumen Word. Begitu dikirim, karya langsung tampil di papan mading ini.",
+        ringkasan: "Portal ini terhubung otomatis ke database. Siapa saja bisa mengirim tulisan, foto, PDF, Word, maupun PPT dan langsung terbit di halaman ini.",
+        isi: "Selamat datang di website resmi Mading Digital Ikerahma!\n\nGunakan form di bagian bawah untuk mengirim artikel, puisi, pengumuman, foto, PDF, Word, atau presentasi PPT. Begitu dikirim, karya langsung tampil di papan mading ini.",
         pdf_url: ""
       }
     ];
@@ -819,6 +866,7 @@
     let allPosts = [...defaultPosts];
     let activeCategory = "Semua";
     let editingPost = null;
+    const pdfCoverCache = new Map();
 
     const grid = document.getElementById("madingGrid");
     const searchInput = document.getElementById("searchInput");
@@ -856,13 +904,14 @@
       if (clean.endsWith(".pdf")) return "pdf";
       if (/\.(jpg|jpeg|png|webp|gif)$/.test(clean)) return "image";
       if (/\.(doc|docx)$/.test(clean)) return "word";
+      if (/\.(ppt|pptx)$/.test(clean)) return "ppt";
       return "file";
     }
 
     function getFileBadgeHtml(url) {
       const type = getFileType(url);
-      if (type === "pdf") return '<span class="tag-file tag-pdf">PDF</span>';
       if (type === "word") return '<span class="tag-file tag-word">WORD</span>';
+      if (type === "ppt") return '<span class="tag-file tag-ppt">PPT</span>';
       if (type === "file") return '<span class="tag-file">FILE</span>';
       return "";
     }
@@ -872,21 +921,24 @@
       if (type === "pdf") return "Baca PDF →";
       if (type === "image") return "Lihat →";
       if (type === "word") return "Buka Word →";
+      if (type === "ppt") return "Buka PPT →";
       if (type === "file") return "Buka File →";
       return "Baca →";
     }
 
     function validateSelectedFile(file) {
       if (!file) return null;
-      const allowedExt = /\.(pdf|jpe?g|png|webp|gif|docx?)$/i.test(file.name);
+      const allowedExt = /\.(pdf|jpe?g|png|webp|gif|docx?|pptx?)$/i.test(file.name);
       const allowedMime =
         file.type === "application/pdf" ||
         file.type.startsWith("image/") ||
         file.type === "application/msword" ||
-        file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+        file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+        file.type === "application/vnd.ms-powerpoint" ||
+        file.type === "application/vnd.openxmlformats-officedocument.presentationml.presentation";
 
       if (!allowedExt && !allowedMime) {
-        return "Format file harus PDF, Foto (JPG/PNG/WEBP/GIF), atau Word (DOC/DOCX)!";
+        return "Format file harus PDF, Foto (JPG/PNG/WEBP/GIF), Word (DOC/DOCX), atau PowerPoint (PPT/PPTX)!";
       }
 
       if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
@@ -934,6 +986,59 @@
       return publicUrlData.publicUrl;
     }
 
+    async function renderPdfCoverDataUrl(url) {
+      if (pdfCoverCache.has(url)) return pdfCoverCache.get(url);
+      if (!window.pdfjsLib) return null;
+
+      const loadingTask = window.pdfjsLib.getDocument({ url });
+      const pdf = await loadingTask.promise;
+      const page = await pdf.getPage(1);
+
+      const desiredWidth = 480;
+      const viewport1 = page.getViewport({ scale: 1 });
+      const scale = desiredWidth / viewport1.width;
+      const viewport = page.getViewport({ scale });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      const ctx = canvas.getContext("2d");
+
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+      pdfCoverCache.set(url, dataUrl);
+      try { pdf.destroy(); } catch (_) {}
+      return dataUrl;
+    }
+
+    function hydratePdfCovers() {
+      const slots = grid.querySelectorAll("[data-pdf-cover-url]");
+      slots.forEach(async (slot) => {
+        const url = slot.dataset.pdfCoverUrl;
+        const judul = slot.dataset.pdfTitle || "Sampul PDF";
+        if (!url) return;
+
+        try {
+          const dataUrl = await renderPdfCoverDataUrl(url);
+          if (!dataUrl || !slot.isConnected) return;
+
+          const img = document.createElement("img");
+          img.src = dataUrl;
+          img.alt = judul;
+          img.className = "card-visual-img";
+          slot.replaceChildren(img);
+
+          const badge = document.createElement("span");
+          badge.className = "card-visual-badge pdf-badge";
+          badge.textContent = "PDF";
+          slot.appendChild(badge);
+        } catch (_) {
+          const fallbackText = slot.querySelector(".pdf-loading-label");
+          if (fallbackText) fallbackText.textContent = "Dokumen PDF (Klik untuk membaca)";
+        }
+      });
+    }
+
     function renderPosts() {
       const keyword = searchInput.value.trim().toLowerCase();
       const filtered = allPosts.filter((post) => {
@@ -954,19 +1059,21 @@
         .map((post) => {
           const fileType = getFileType(post.pdf_url);
 
-          // Jika berupa Foto: tampilkan langsung gambar fotonya di kartu
+          // Jika Foto: langsung tampilkan gambarnya
           if (fileType === "image") {
             return `
-              <article class="card card-photo">
-                <img
-                  src="${escapeHtml(post.pdf_url)}"
-                  alt="${escapeHtml(post.judul)}"
-                  class="card-photo-media"
-                  data-post-id="${escapeHtml(post.id)}"
-                  loading="lazy"
-                />
-                <div class="card-photo-bar">
-                  <div class="card-photo-title" title="${escapeHtml(post.judul)}">${escapeHtml(post.judul)}</div>
+              <article class="card card-visual">
+                <div class="card-visual-wrap" data-post-id="${escapeHtml(post.id)}">
+                  <img
+                    src="${escapeHtml(post.pdf_url)}"
+                    alt="${escapeHtml(post.judul)}"
+                    class="card-visual-img"
+                    loading="lazy"
+                  />
+                  <span class="card-visual-badge">FOTO</span>
+                </div>
+                <div class="card-visual-bar">
+                  <div class="card-visual-title" title="${escapeHtml(post.judul)}">${escapeHtml(post.judul)}</div>
                   <div class="card-footer">
                     <span>Oleh: ${escapeHtml(post.penulis)}</span>
                     <div class="card-actions">
@@ -980,7 +1087,42 @@
             `;
           }
 
-          // Jika PDF, Word, atau tulisan biasa: tampilkan kartu putih dengan tulisan
+          // Jika PDF: langsung tampilkan cover (halaman 1) PDF-nya sebagai gambar
+          if (fileType === "pdf") {
+            const cachedCover = pdfCoverCache.get(post.pdf_url);
+            return `
+              <article class="card card-visual">
+                <div
+                  class="card-visual-wrap"
+                  data-post-id="${escapeHtml(post.id)}"
+                  ${cachedCover ? "" : `data-pdf-cover-url="${escapeHtml(post.pdf_url)}" data-pdf-title="${escapeHtml(post.judul)}"`}
+                >
+                  ${
+                    cachedCover
+                      ? `<img src="${cachedCover}" alt="${escapeHtml(post.judul)}" class="card-visual-img" />`
+                      : `<div class="card-pdf-fallback">
+                           <span style="font-size:2rem;">📄</span>
+                           <span class="pdf-loading-label">Memuat sampul PDF...</span>
+                         </div>`
+                  }
+                  <span class="card-visual-badge pdf-badge">PDF</span>
+                </div>
+                <div class="card-visual-bar">
+                  <div class="card-visual-title" title="${escapeHtml(post.judul)}">${escapeHtml(post.judul)}</div>
+                  <div class="card-footer">
+                    <span>Oleh: ${escapeHtml(post.penulis)}</span>
+                    <div class="card-actions">
+                      <button class="read-btn" data-post-id="${escapeHtml(post.id)}">Baca PDF →</button>
+                      <button class="edit-btn" data-edit-id="${escapeHtml(post.id)}">Edit</button>
+                      <button class="delete-btn" data-delete-id="${escapeHtml(post.id)}">Hapus</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }
+
+          // Jika Word, PPT, atau tulisan biasa: kartu putih berisi tulisan
           return `
             <article class="card">
               <div>
@@ -1012,6 +1154,8 @@
           `;
         })
         .join("");
+
+      hydratePdfCovers();
     }
 
     function openEditModal(post) {
@@ -1115,6 +1259,7 @@
         }
 
         if (oldFileUrl && (newFile || removeOldOnly)) {
+          pdfCoverCache.delete(oldFileUrl);
           await removeStorageFileByUrl(oldFileUrl);
         }
 
@@ -1139,6 +1284,7 @@
         let storageWarning = "";
 
         if (post.pdf_url) {
+          pdfCoverCache.delete(post.pdf_url);
           const removed = await removeStorageFileByUrl(post.pdf_url);
           if (!removed) {
             storageWarning =
@@ -1222,17 +1368,17 @@
           img.className = "modal-img";
           fileArea.appendChild(link);
           fileArea.appendChild(img);
-        } else if (fileType === "word") {
-          link.textContent = "Unduh Dokumen Word ↗";
+        } else if (fileType === "word" || fileType === "ppt") {
+          link.textContent = fileType === "ppt" ? "Unduh Presentasi PPT ↗" : "Unduh Dokumen Word ↗";
           const note = document.createElement("p");
           note.style.fontSize = "0.85rem";
           note.style.color = "var(--muted)";
           note.style.marginTop = "0.6rem";
-          note.textContent = "Pratinjau dokumen Word di bawah. Jika tidak muncul, klik tombol Unduh Dokumen Word di atas.";
+          note.textContent = "Pratinjau file di bawah. Jika tidak muncul, klik tombol Unduh di atas.";
           const frame = document.createElement("iframe");
           frame.src = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(cleanUrl)}`;
           frame.className = "modal-file-frame";
-          frame.title = "Dokumen Word " + post.judul;
+          frame.title = "Pratinjau " + post.judul;
           fileArea.appendChild(link);
           fileArea.appendChild(note);
           fileArea.appendChild(frame);
@@ -1279,7 +1425,7 @@
 
         allPosts = [...(data || []), ...defaultPosts];
         setupNotice.innerHTML =
-          '<strong>Terhubung Otomatis (Supabase):</strong> Semua karya (tulisan, PDF, Foto, Word) yang dikirim lewat formulir di atas langsung masuk database dan tampil untuk seluruh pengunjung.';
+          '<strong>Terhubung Otomatis (Supabase):</strong> Semua karya (tulisan, PDF, Foto, Word, PPT) yang dikirim lewat formulir di atas langsung masuk database dan tampil untuk seluruh pengunjung.';
         renderPosts();
       } catch (err) {
         setupNotice.innerHTML =
