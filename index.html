@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mading Digital — Ike Rahma</title>
-  <meta name="description" content="Portal Mading Digital Ikerahma — Informasi, karya, pengumuman, dan kreativitas terbuka untuk semua." />
+  <title>Mading Digital — Ikerahma</title>
+  <meta name="description" content="Portal Mading Digital Ikerahma — Terbuka untuk semua, update karya dan PDF secara otomatis." />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -14,6 +15,8 @@
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --accent: #f59e0b;
+      --danger: #dc2626;
+      --success: #16a34a;
       --border: #e2e8f0;
       --radius: 14px;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
@@ -25,6 +28,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -32,11 +39,10 @@
       line-height: 1.6;
     }
 
-    /* Header / Navbar */
     header {
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #fff;
-      padding: 3rem 1.25rem 2.5rem;
+      padding: 3rem 1.25rem 2.75rem;
       text-align: center;
     }
 
@@ -63,10 +69,10 @@
     }
 
     header p {
-      max-width: 640px;
+      max-width: 650px;
       margin: 0 auto 1.5rem;
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1.04rem;
     }
 
     .hero-actions {
@@ -88,11 +94,17 @@
       cursor: pointer;
       border: none;
       font-size: 0.95rem;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
     }
 
     .btn:hover {
       transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .btn-accent {
@@ -114,7 +126,15 @@
       background: rgba(255, 255, 255, 0.22);
     }
 
-    /* Banner Link Utama */
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
     .link-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -139,16 +159,6 @@
       color: var(--muted);
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    /* Filter & Search */
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -202,7 +212,6 @@
       border-color: var(--primary);
     }
 
-    /* Grid Mading */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -230,9 +239,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
       margin-bottom: 0.75rem;
       font-size: 0.8rem;
       color: var(--muted);
+    }
+
+    .tag-wrap {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
     }
 
     .tag {
@@ -241,6 +257,14 @@
       padding: 0.22rem 0.65rem;
       border-radius: 999px;
       font-weight: 600;
+    }
+
+    .tag-pdf {
+      background: #fef2f2;
+      color: var(--danger);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
     .card h3 {
@@ -287,7 +311,113 @@
       color: var(--muted);
     }
 
-    /* Modal Baca Detail */
+    .submit-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #fff;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .pdf-drop {
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .pdf-hint {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.95rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .info-note {
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -305,12 +435,12 @@
 
     .modal {
       background: var(--surface);
-      max-width: 620px;
+      max-width: 760px;
       width: 100%;
       border-radius: var(--radius);
       padding: 1.75rem;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-      max-height: 85vh;
+      max-height: 90vh;
       overflow-y: auto;
     }
 
@@ -332,6 +462,14 @@
       cursor: pointer;
     }
 
+    .modal-pdf-frame {
+      width: 100%;
+      height: 480px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+
     footer {
       text-align: center;
       padding: 2rem 1rem;
@@ -346,28 +484,33 @@
       text-decoration: none;
       font-weight: 600;
     }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
 
   <header>
     <div class="container">
-      <span class="badge-top">Terbuka untuk Semua</span>
+      <span class="badge-top">Terbuka untuk Semua • Update Otomatis</span>
       <h1>Mading Digital Ikerahma</h1>
-      <p>Ruang informasi, karya tulis, pengumuman, dan kreativitas bersama yang dapat diakses kapan saja oleh siapa saja.</p>
+      <p>Ruang informasi, karya tulis, dan publikasi PDF bersama. Karya yang dikirim langsung terbit otomatis di papan mading!</p>
       <div class="hero-actions">
         <a href="https://bit.ly/MadingDigital_Ikerahma" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
           Buka Mading Digital Asli ↗
         </a>
-        <a href="#daftar-mading" class="btn btn-outline-light">
-          Lihat Papan Informasi
+        <a href="#kirim-karya" class="btn btn-outline-light">
+          + Kirim Karya Sekarang
         </a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Kartu Akses Langsung ke Link Bit.ly -->
     <section class="link-card">
       <div>
         <h2>Akses Langsung Dokumen / Media Utama</h2>
@@ -378,7 +521,6 @@
       </a>
     </section>
 
-    <!-- Kontrol Filter & Pencarian -->
     <section id="daftar-mading" class="controls">
       <div class="tabs" id="categoryTabs">
         <button class="tab-btn active" data-category="Semua">Semua</button>
@@ -392,11 +534,72 @@
       </div>
     </section>
 
-    <!-- Daftar Kartu Mading -->
-    <section class="grid" id="madingGrid"></section>
+    <section class="grid" id="madingGrid">
+      <div class="empty-state">Memuat karya mading...</div>
+    </section>
+
+    <section id="kirim-karya" class="submit-section">
+      <div class="section-header">
+        <h2>Kirim & Terbitkan Karya ke Mading</h2>
+        <p>Isi data di bawah (bisa lampirkan file <strong>PDF</strong> atau tulis langsung), lalu tekan <strong>Enter</strong> atau klik <strong>Kirim</strong>—karya langsung muncul otomatis di papan mading!</p>
+      </div>
+
+      <form id="karyaForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="namaPengirim">Nama Pengirim *</label>
+            <input type="text" id="namaPengirim" placeholder="Contoh: Rania / Kelas XI-A" required />
+          </div>
+
+          <div class="form-group">
+            <label for="kategoriKarya">Kategori *</label>
+            <select id="kategoriKarya" required>
+              <option value="Karya">Karya (Puisi / Cerpen / Poster PDF)</option>
+              <option value="Artikel">Artikel / Opini</option>
+              <option value="Pengumuman">Pengumuman</option>
+              <option value="Agenda">Agenda / Kegiatan</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="judulKarya">Judul Karya *</label>
+            <input type="text" id="judulKarya" placeholder="Tulis judul karyamu..." required />
+          </div>
+
+          <div class="form-group full">
+            <label for="ringkasanKarya">Ringkasan Singkat *</label>
+            <input type="text" id="ringkasanKarya" placeholder="1–2 kalimat penjelasan singkat tentang karya ini..." required />
+          </div>
+
+          <div class="form-group full">
+            <label for="isiKarya">Isi Tulisan Lengkap (Opsional jika melampirkan PDF)</label>
+            <textarea id="isiKarya" rows="4" placeholder="Tulis artikel/puisi/pengumuman di sini..."></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label for="pdfFileInput">Upload File PDF Karya (Opsional)</label>
+            <div class="pdf-drop">
+              <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" />
+              <p class="pdf-hint">Format yang didukung: <strong>.PDF</strong> (maksimal 10 MB). Setelah klik Kirim, PDF langsung bisa dibaca semua orang di mading.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.25rem;">
+          <button type="submit" id="submitBtn" class="btn btn-primary">
+            Kirim & Terbitkan Sekarang ↗
+          </button>
+        </div>
+
+        <div id="formStatus" class="status-msg"></div>
+
+        <div class="info-note" id="setupNotice">
+          <strong>Status Koneksi:</strong> Menghubungkan ke database...
+        </div>
+      </form>
+    </section>
   </main>
 
-  <!-- Modal Detail Artikel -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
@@ -408,80 +611,79 @@
       </div>
       <p id="modalMeta" style="color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem;"></p>
       <div id="modalBody" style="white-space: pre-line; font-size: 0.98rem;"></div>
+      <div id="modalPdfArea"></div>
     </div>
   </div>
 
   <footer>
     <p>
-      © <span id="year"></span> Mading Digital Ike Rahma •
+      © <span id="year"></span> Mading Digital Ikerahma •
       <a href="https://bit.ly/MadingDigital_Ikerahma" target="_blank" rel="noopener noreferrer">Tautan Utama</a>
     </p>
   </footer>
 
   <script>
-    // =========================================================
-    // EDIT KONTEN MADING DI SINI (Mudah ditambah / diubah)
-    // =========================================================
-    const madingPosts = [
+    const SUPABASE_URL = "https://elfvpbvjlrfpbdiclphz.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_JKoLKOJVJj2oAA63U0x_6g_HhMGKlyA";
+
+    const defaultPosts = [
       {
-        id: 1,
+        id: "default-1",
         kategori: "Pengumuman",
         judul: "Selamat Datang di Portal Mading Digital Ikerahma",
-        tanggal: "Terbaru",
+        tanggal: "Utama",
         penulis: "Redaksi Mading",
-        ringkasan: "Portal ini dibuat agar informasi dan karya Mading Digital Ikerahma mudah diakses oleh semua orang melalui HP maupun komputer.",
-        isi: "Selamat datang di website resmi Mading Digital Ikerahma!\n\nAnda dapat membaca ringkasan informasi di halaman ini atau langsung membuka versi lengkap melalui tombol 'Buka Mading Digital Asli' di bagian atas.\n\nSilakan bagikan tautan website ini kepada teman, guru, atau keluarga."
-      },
-      {
-        id: 2,
-        kategori: "Artikel",
-        judul: "Tips Menjaga Semangat Belajar dan Berkarya di Era Digital",
-        tanggal: "Edisi 1",
-        penulis: "Tim Kontributor",
-        ringkasan: "Bagaimana memanfaatkan teknologi untuk menyalurkan ide kreatif secara positif dan bermanfaat.",
-        isi: "Era digital membuka peluang besar untuk belajar dan berkarya.\n\n1. Tetapkan tujuan harian yang jelas.\n2. Gunakan media digital untuk membaca dan berdiskusi hal positif.\n3. Jangan takut membagikan karya tulis, desain, atau ide kreatif di mading digital!"
-      },
-      {
-        id: 3,
-        kategori: "Karya",
-        judul: "Puisi: Langkah Kecil Menuju Masa Depan",
-        tanggal: "Edisi 1",
-        penulis: "Ikerahma",
-        ringkasan: "Karya sastra singkat tentang harapan, ketekunan, dan keberanian untuk terus melangkah.",
-        isi: "Di antara pagi yang tenang,\nada harap yang diam-diam tumbuh.\nBukan tentang seberapa cepat kita berlari,\nmelainkan seberapa tulus kita melangkah hari ini."
-      },
-      {
-        id: 4,
-        kategori: "Agenda",
-        judul: "Pengiriman Karya untuk Edisi Berikutnya",
-        tanggal: "Terbuka",
-        penulis: "Admin Mading",
-        ringkasan: "Punya tulisan, poster, atau informasi kegiatan? Kirimkan karyamu untuk ditampilkan di edisi selanjutnya.",
-        isi: "Kami membuka kesempatan bagi siapa saja yang ingin berkontribusi mengisi Mading Digital Ikerahma.\n\nKategori yang diterima:\n- Artikel & Opini\n- Puisi & Cerpen\n- Poster Edukasi\n- Pengumuman Kegiatan"
+        ringkasan: "Portal ini terhubung otomatis ke database. Siapa saja bisa mengirim tulisan atau PDF dan langsung terbit di halaman ini.",
+        isi: "Selamat datang di website resmi Mading Digital Ikerahma!\n\nGunakan form di bagian bawah untuk mengirim artikel, puisi, pengumuman, maupun file PDF. Begitu dikirim, karya langsung tampil di papan mading ini.",
+        pdf_url: ""
       }
     ];
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let allPosts = [...defaultPosts];
+    let activeCategory = "Semua";
 
     const grid = document.getElementById("madingGrid");
     const searchInput = document.getElementById("searchInput");
     const categoryTabs = document.getElementById("categoryTabs");
     const modalBackdrop = document.getElementById("modalBackdrop");
     const closeModal = document.getElementById("closeModal");
+    const setupNotice = document.getElementById("setupNotice");
 
-    let activeCategory = "Semua";
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatTanggal(isoString) {
+      if (!isoString) return "Terbaru";
+      const d = new Date(isoString);
+      if (isNaN(d.getTime())) return isoString;
+      return d.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
 
     function renderPosts() {
       const keyword = searchInput.value.trim().toLowerCase();
-      const filtered = madingPosts.filter((post) => {
+      const filtered = allPosts.filter((post) => {
         const matchCategory = activeCategory === "Semua" || post.kategori === activeCategory;
         const matchKeyword =
-          post.judul.toLowerCase().includes(keyword) ||
-          post.ringkasan.toLowerCase().includes(keyword) ||
-          post.penulis.toLowerCase().includes(keyword);
+          (post.judul || "").toLowerCase().includes(keyword) ||
+          (post.ringkasan || "").toLowerCase().includes(keyword) ||
+          (post.penulis || "").toLowerCase().includes(keyword);
         return matchCategory && matchKeyword;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Tidak ada konten yang sesuai dengan pencarian.</div>`;
+        grid.innerHTML = `<div class="empty-state">Belum ada karya yang sesuai dengan pencarian.</div>`;
         return;
       }
 
@@ -491,15 +693,20 @@
           <article class="card">
             <div>
               <div class="card-meta">
-                <span class="tag">${post.kategori}</span>
-                <span>${post.tanggal}</span>
+                <div class="tag-wrap">
+                  <span class="tag">${escapeHtml(post.kategori)}</span>
+                  ${post.pdf_url ? '<span class="tag-pdf">PDF</span>' : ""}
+                </div>
+                <span>${escapeHtml(post.tanggal || formatTanggal(post.created_at))}</span>
               </div>
-              <h3>${post.judul}</h3>
-              <p>${post.ringkasan}</p>
+              <h3>${escapeHtml(post.judul)}</h3>
+              <p>${escapeHtml(post.ringkasan)}</p>
             </div>
             <div class="card-footer">
-              <span>Oleh: ${post.penulis}</span>
-              <button class="read-btn" onclick="openPost(${post.id})">Baca selengkapnya →</button>
+              <span>Oleh: ${escapeHtml(post.penulis)}</span>
+              <button class="read-btn" data-post-id="${escapeHtml(post.id)}">
+                ${post.pdf_url ? "Baca PDF →" : "Baca selengkapnya →"}
+              </button>
             </div>
           </article>
         `
@@ -507,15 +714,43 @@
         .join("");
     }
 
-    window.openPost = function (id) {
-      const post = madingPosts.find((p) => p.id === id);
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".read-btn");
+      if (!btn) return;
+      const id = btn.dataset.postId;
+      const post = allPosts.find((p) => String(p.id) === String(id));
       if (!post) return;
+
       document.getElementById("modalCategory").textContent = post.kategori;
       document.getElementById("modalTitle").textContent = post.judul;
-      document.getElementById("modalMeta").textContent = `${post.penulis} • ${post.tanggal}`;
-      document.getElementById("modalBody").textContent = post.isi;
+      document.getElementById("modalMeta").textContent =
+        `${post.penulis} • ${post.tanggal || formatTanggal(post.created_at)}`;
+      document.getElementById("modalBody").textContent = post.isi || post.ringkasan || "";
+
+      const pdfArea = document.getElementById("modalPdfArea");
+      pdfArea.innerHTML = "";
+
+      if (post.pdf_url && post.pdf_url.trim()) {
+        const cleanUrl = post.pdf_url.trim();
+        const link = document.createElement("a");
+        link.href = cleanUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "btn btn-primary";
+        link.style.marginTop = "1rem";
+        link.textContent = "Buka / Unduh PDF ↗";
+
+        const frame = document.createElement("iframe");
+        frame.src = cleanUrl;
+        frame.className = "modal-pdf-frame";
+        frame.title = "Dokumen PDF " + post.judul;
+
+        pdfArea.appendChild(link);
+        pdfArea.appendChild(frame);
+      }
+
       modalBackdrop.classList.add("open");
-    };
+    });
 
     closeModal.addEventListener("click", () => modalBackdrop.classList.remove("open"));
     modalBackdrop.addEventListener("click", (e) => {
@@ -531,52 +766,120 @@
     });
 
     searchInput.addEventListener("input", renderPosts);
-    document.getElementById("year").textContent = new Date().getFullYear();
 
-    renderPosts();
-    // =========================================================
-    // TEMPEL LINK GOOGLE FORM ANDA DI DALAM TANDA KUTIP DI BAWAH
-    // =========================================================
-    const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSduP4WcMNmWbIwliP013g6f1o9EGltIabeu4hP2WJvXTks3yQ/viewform";
+    async function loadSupabasePosts() {
+      try {
+        const { data, error } = await sb
+          .from("mading_posts")
+          .select("*")
+          .order("created_at", { ascending: false });
 
-    (function () {
-      const container = document.getElementById("gformContainer");
-      const btnBox = document.getElementById("gformLinkBtn");
-      const rawUrl = GOOGLE_FORM_URL.trim();
+        if (error) throw error;
 
-      if (!rawUrl) {
-        container.innerHTML =
-          '<div class="gform-notice">Link Google Form belum diisi. Tempelkan link Google Form Anda pada variabel <code>GOOGLE_FORM_URL</code>.</div>';
-        return;
+        allPosts = [...(data || []), ...defaultPosts];
+        setupNotice.innerHTML =
+          '<strong>Terhubung Otomatis (Supabase):</strong> Semua karya yang dikirim lewat formulir di atas langsung masuk database dan tampil untuk seluruh pengunjung.';
+        renderPosts();
+      } catch (err) {
+        setupNotice.innerHTML =
+          `<strong>Gagal memuat data Supabase:</strong> ${escapeHtml(err.message)}`;
+        renderPosts();
+      }
+    }
+
+    const karyaForm = document.getElementById("karyaForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formStatus = document.getElementById("formStatus");
+
+    karyaForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formStatus.className = "status-msg";
+      formStatus.textContent = "";
+
+      const penulis = document.getElementById("namaPengirim").value.trim();
+      const kategori = document.getElementById("kategoriKarya").value;
+      const judul = document.getElementById("judulKarya").value.trim();
+      const ringkasan = document.getElementById("ringkasanKarya").value.trim();
+      const isi = document.getElementById("isiKarya").value.trim();
+      const fileInput = document.getElementById("pdfFileInput");
+      const file = fileInput.files[0];
+
+      if (file) {
+        const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+        if (!isPdf) {
+          formStatus.className = "status-msg error";
+          formStatus.textContent = "File lampiran harus berformat .PDF!";
+          return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          formStatus.className = "status-msg error";
+          formStatus.textContent = "Ukuran file PDF maksimal 10 MB.";
+          return;
+        }
       }
 
-      const embedUrl = rawUrl.includes("embedded=true")
-        ? rawUrl
-        : rawUrl + (rawUrl.includes("?") ? "&" : "?") + "embedded=true";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sedang mengirim & menerbitkan...";
 
-      const linkBtn = document.createElement("a");
-      linkBtn.href = rawUrl;
-      linkBtn.target = "_blank";
-      linkBtn.rel = "noopener noreferrer";
-      linkBtn.className = "btn btn-primary";
-      linkBtn.textContent = "Buka Google Form di Tab Baru ↗";
-      btnBox.appendChild(linkBtn);
+      try {
+        let pdfUrl = "";
 
-      const iframe = document.createElement("iframe");
-      iframe.className = "gform-iframe";
-      iframe.src = embedUrl;
-      iframe.title = "Form Kirim Karya Mading Digital";
-      container.appendChild(iframe);
-    })();
+        if (file) {
+          const safeFileName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+          const { error: uploadError } = await sb.storage
+            .from("mading-pdfs")
+            .upload(safeFileName, file, {
+              contentType: "application/pdf",
+              upsert: false
+            });
+
+          if (uploadError) throw uploadError;
+
+          const { data: publicUrlData } = sb.storage
+            .from("mading-pdfs")
+            .getPublicUrl(safeFileName);
+
+          pdfUrl = publicUrlData.publicUrl;
+        }
+
+        const { error: insertError } = await sb.from("mading_posts").insert([
+          {
+            kategori,
+            judul,
+            penulis,
+            ringkasan,
+            isi,
+            pdf_url: pdfUrl
+          }
+        ]);
+
+        if (insertError) throw insertError;
+
+        karyaForm.reset();
+        await loadSupabasePosts();
+
+        formStatus.className = "status-msg success";
+        formStatus.textContent = "Berhasil! Karya Anda sudah langsung terbit di papan Mading Digital di atas.";
+        document.getElementById("daftar-mading").scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        formStatus.className = "status-msg error";
+        formStatus.textContent = "Gagal mengirim karya: " + (err.message || "Terjadi kesalahan.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim & Terbitkan Sekarang ↗";
+      }
+    });
+
+    sb.channel("mading-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "mading_posts" },
+        () => loadSupabasePosts()
+      )
+      .subscribe();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    loadSupabasePosts();
   </script>
-  <section class="kirim-karya-box" style="margin: 24px 0; padding: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; text-align: center;">
-  <h3 style="margin: 0 0 8px;">Kirim Karya ke Mading</h3>
-  <p style="margin: 0 0 14px; color: #64748b;">
-    Kirim tulisan, puisi, poster, atau file karyamu melalui Google Form berikut.
-  </p>
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSduP4WcMNmWbIwliP013g6f1o9EGltIabeu4hP2WJvXTks3yQ/viewform" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 10px 18px; background: #1d4ed8; color: #ffffff; border-radius: 8px; text-decoration: none; font-weight: 600;">
-    Kirim File via Google Form
-  </a>
-</section>
 </body>
 </html>
