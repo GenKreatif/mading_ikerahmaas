@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mading Digital — Ikerahma</title>
+  <meta name="description" content="Portal Mading Digital Ikerahma — Informasi, karya, pengumuman, dan kreativitas terbuka untuk semua." />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header / Navbar */
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 3rem 1.25rem 2.5rem;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    header p {
+      max-width: 640px;
+      margin: 0 auto 1.5rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #111827;
+    }
+
+    .btn-accent:hover {
+      background: #fbbf24;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Banner Link Utama */
+    .link-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.35rem 1.5rem;
+      margin: -1.5rem auto 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .link-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .link-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Filter & Search */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.6rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Grid Mading */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .read-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .read-btn:hover {
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
+    /* Modal Baca Detail */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      max-width: 620px;
+      width: 100%;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="badge-top">Terbuka untuk Semua</span>
+      <h1>Mading Digital Ikerahma</h1>
+      <p>Ruang informasi, karya tulis, pengumuman, dan kreativitas bersama yang dapat diakses kapan saja oleh siapa saja.</p>
+      <div class="hero-actions">
+        <a href="https://bit.ly/MadingDigital_Ikerahma" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+          Buka Mading Digital Asli ↗
+        </a>
+        <a href="#daftar-mading" class="btn btn-outline-light">
+          Lihat Papan Informasi
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Kartu Akses Langsung ke Link Bit.ly -->
+    <section class="link-card">
+      <div>
+        <h2>Akses Langsung Dokumen / Media Utama</h2>
+        <p>Tautan resmi: <strong>https://bit.ly/MadingDigital_Ikerahma</strong></p>
+      </div>
+      <a href="https://bit.ly/MadingDigital_Ikerahma" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        Kunjungi Tautan ↗
+      </a>
+    </section>
+
+    <!-- Kontrol Filter & Pencarian -->
+    <section id="daftar-mading" class="controls">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab-btn active" data-category="Semua">Semua</button>
+        <button class="tab-btn" data-category="Pengumuman">Pengumuman</button>
+        <button class="tab-btn" data-category="Artikel">Artikel</button>
+        <button class="tab-btn" data-category="Karya">Karya</button>
+        <button class="tab-btn" data-category="Agenda">Agenda</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Cari judul atau isi mading..." />
+      </div>
+    </section>
+
+    <!-- Daftar Kartu Mading -->
+    <section class="grid" id="madingGrid"></section>
+  </main>
+
+  <!-- Modal Detail Artikel -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="tag" id="modalCategory">Kategori</span>
+          <h2 id="modalTitle" style="margin-top: 0.5rem;">Judul</h2>
+        </div>
+        <button class="close-btn" id="closeModal" aria-label="Tutup">✕</button>
+      </div>
+      <p id="modalMeta" style="color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem;"></p>
+      <div id="modalBody" style="white-space: pre-line; font-size: 0.98rem;"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      © <span id="year"></span> Mading Digital Ikerahma •
+      <a href="https://bit.ly/MadingDigital_Ikerahma" target="_blank" rel="noopener noreferrer">Tautan Utama</a>
+    </p>
+  </footer>
+
+  <script>
+    // =========================================================
+    // EDIT KONTEN MADING DI SINI (Mudah ditambah / diubah)
+    // =========================================================
+    const madingPosts = [
+      {
+        id: 1,
+        kategori: "Pengumuman",
+        judul: "Selamat Datang di Portal Mading Digital Ikerahma",
+        tanggal: "Terbaru",
+        penulis: "Redaksi Mading",
+        ringkasan: "Portal ini dibuat agar informasi dan karya Mading Digital Ikerahma mudah diakses oleh semua orang melalui HP maupun komputer.",
+        isi: "Selamat datang di website resmi Mading Digital Ikerahma!\n\nAnda dapat membaca ringkasan informasi di halaman ini atau langsung membuka versi lengkap melalui tombol 'Buka Mading Digital Asli' di bagian atas.\n\nSilakan bagikan tautan website ini kepada teman, guru, atau keluarga."
+      },
+      {
+        id: 2,
+        kategori: "Artikel",
+        judul: "Tips Menjaga Semangat Belajar dan Berkarya di Era Digital",
+        tanggal: "Edisi 1",
+        penulis: "Tim Kontributor",
+        ringkasan: "Bagaimana memanfaatkan teknologi untuk menyalurkan ide kreatif secara positif dan bermanfaat.",
+        isi: "Era digital membuka peluang besar untuk belajar dan berkarya.\n\n1. Tetapkan tujuan harian yang jelas.\n2. Gunakan media digital untuk membaca dan berdiskusi hal positif.\n3. Jangan takut membagikan karya tulis, desain, atau ide kreatif di mading digital!"
+      },
+      {
+        id: 3,
+        kategori: "Karya",
+        judul: "Puisi: Langkah Kecil Menuju Masa Depan",
+        tanggal: "Edisi 1",
+        penulis: "Ikerahma",
+        ringkasan: "Karya sastra singkat tentang harapan, ketekunan, dan keberanian untuk terus melangkah.",
+        isi: "Di antara pagi yang tenang,\nada harap yang diam-diam tumbuh.\nBukan tentang seberapa cepat kita berlari,\nmelainkan seberapa tulus kita melangkah hari ini."
+      },
+      {
+        id: 4,
+        kategori: "Agenda",
+        judul: "Pengiriman Karya untuk Edisi Berikutnya",
+        tanggal: "Terbuka",
+        penulis: "Admin Mading",
+        ringkasan: "Punya tulisan, poster, atau informasi kegiatan? Kirimkan karyamu untuk ditampilkan di edisi selanjutnya.",
+        isi: "Kami membuka kesempatan bagi siapa saja yang ingin berkontribusi mengisi Mading Digital Ikerahma.\n\nKategori yang diterima:\n- Artikel & Opini\n- Puisi & Cerpen\n- Poster Edukasi\n- Pengumuman Kegiatan"
+      }
+    ];
+
+    const grid = document.getElementById("madingGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryTabs = document.getElementById("categoryTabs");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModal = document.getElementById("closeModal");
+
+    let activeCategory = "Semua";
+
+    function renderPosts() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = madingPosts.filter((post) => {
+        const matchCategory = activeCategory === "Semua" || post.kategori === activeCategory;
+        const matchKeyword =
+          post.judul.toLowerCase().includes(keyword) ||
+          post.ringkasan.toLowerCase().includes(keyword) ||
+          post.penulis.toLowerCase().includes(keyword);
+        return matchCategory && matchKeyword;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Tidak ada konten yang sesuai dengan pencarian.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (post) => `
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="tag">${post.kategori}</span>
+                <span>${post.tanggal}</span>
+              </div>
+              <h3>${post.judul}</h3>
+              <p>${post.ringkasan}</p>
+            </div>
+            <div class="card-footer">
+              <span>Oleh: ${post.penulis}</span>
+              <button class="read-btn" onclick="openPost(${post.id})">Baca selengkapnya →</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    window.openPost = function (id) {
+      const post = madingPosts.find((p) => p.id === id);
+      if (!post) return;
+      document.getElementById("modalCategory").textContent = post.kategori;
+      document.getElementById("modalTitle").textContent = post.judul;
+      document.getElementById("modalMeta").textContent = `${post.penulis} • ${post.tanggal}`;
+      document.getElementById("modalBody").textContent = post.isi;
+      modalBackdrop.classList.add("open");
+    };
+
+    closeModal.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    categoryTabs.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("tab-btn")) return;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      e.target.classList.add("active");
+      activeCategory = e.target.dataset.category;
+      renderPosts();
+    });
+
+    searchInput.addEventListener("input", renderPosts);
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderPosts();
+  </script>
+</body>
+</html>
