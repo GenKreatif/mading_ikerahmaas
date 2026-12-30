@@ -413,7 +413,7 @@
 
   <footer>
     <p>
-      © <span id="year"></span> Mading Digital Ikerahma •
+      © <span id="year"></span> Mading Digital Ike Rahma •
       <a href="https://bit.ly/MadingDigital_Ikerahma" target="_blank" rel="noopener noreferrer">Tautan Utama</a>
     </p>
   </footer>
@@ -534,6 +534,40 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     renderPosts();
+    // =========================================================
+    // TEMPEL LINK GOOGLE FORM ANDA DI DALAM TANDA KUTIP DI BAWAH
+    // =========================================================
+    const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSduP4WcMNmWbIwliP013g6f1o9EGltIabeu4hP2WJvXTks3yQ/viewform";
+
+    (function () {
+      const container = document.getElementById("gformContainer");
+      const btnBox = document.getElementById("gformLinkBtn");
+      const rawUrl = GOOGLE_FORM_URL.trim();
+
+      if (!rawUrl) {
+        container.innerHTML =
+          '<div class="gform-notice">Link Google Form belum diisi. Tempelkan link Google Form Anda pada variabel <code>GOOGLE_FORM_URL</code>.</div>';
+        return;
+      }
+
+      const embedUrl = rawUrl.includes("embedded=true")
+        ? rawUrl
+        : rawUrl + (rawUrl.includes("?") ? "&" : "?") + "embedded=true";
+
+      const linkBtn = document.createElement("a");
+      linkBtn.href = rawUrl;
+      linkBtn.target = "_blank";
+      linkBtn.rel = "noopener noreferrer";
+      linkBtn.className = "btn btn-primary";
+      linkBtn.textContent = "Buka Google Form di Tab Baru ↗";
+      btnBox.appendChild(linkBtn);
+
+      const iframe = document.createElement("iframe");
+      iframe.className = "gform-iframe";
+      iframe.src = embedUrl;
+      iframe.title = "Form Kirim Karya Mading Digital";
+      container.appendChild(iframe);
+    })();
   </script>
 </body>
 </html>
