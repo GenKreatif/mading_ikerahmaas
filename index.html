@@ -1,97 +1,1855 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AKSARA.ID – Layanan Penulisan, Desain &amp; Katalog WhatsApp</title>
-    <meta
-      name="description"
-      content="Pesan layanan editing skripsi, desain presentasi, CV ATS, dan template digital AKSARA.ID langsung via WhatsApp dengan pesan otomatis."
-    />
-    <link rel="canonical" href="https://genkreatif.github.io/https-aksaraid/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="AKSARA.ID" />
-    <meta property="og:url" content="https://genkreatif.github.io/https-aksaraid/" />
-    <meta property="og:title" content="AKSARA.ID – Layanan Penulisan, Desain &amp; Katalog WhatsApp" />
-    <meta
-      property="og:description"
-      content="Kreativitas dalam Karya, Kualitas dalam Setiap Kata. Pesan cepat lewat WhatsApp dengan rincian otomatis, ulasan terverifikasi, dan pelacakan pesanan."
-    />
-    <meta
-      property="og:image"
-      content="https://genkreatif.github.io/https-aksaraid/assets/aistudio/WhatsApp_Image_2026-12-31_at_08.12.19_25d381e0.jpeg"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="AKSARA.ID – Layanan Penulisan, Desain &amp; Katalog WhatsApp" />
-    <meta
-      name="twitter:description"
-      content="Pesan layanan editing, penulisan, desain presentasi, dan produk digital AKSARA.ID langsung via WhatsApp dengan pesan otomatis."
-    />
-    <meta
-      name="twitter:image"
-      content="https://genkreatif.github.io/https-aksaraid/assets/aistudio/WhatsApp_Image_2026-12-31_at_08.12.19_25d381e0.jpeg"
-    />
-    <meta name="theme-color" content="#061830" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "name": "AKSARA.ID",
-            "url": "https://genkreatif.github.io/https-aksaraid/",
-            "description": "Layanan penulisan, editing akademik, desain presentasi, CV ATS, dan template digital dengan pemesanan otomatis melalui WhatsApp.",
-            "slogan": "Kreativitas dalam Karya, Kualitas dalam Setiap Kata."
-          },
-          {
-            "@type": "WebSite",
-            "name": "AKSARA.ID",
-            "url": "https://genkreatif.github.io/https-aksaraid/",
-            "inLanguage": "id-ID",
-            "description": "Katalog layanan dan produk digital AKSARA.ID terhubung langsung ke WhatsApp dengan pelacakan pesanan."
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Bagaimana cara memesan layanan di AKSARA.ID?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Pilih paket dari katalog, lengkapi nama serta catatan singkat, lalu tekan tombol kirim untuk membuka pesan WhatsApp otomatis ke admin."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Bagaimana cara melacak status pesanan saya?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Buka menu Lacak Pesanan di bar navigasi dan masukkan kode pesanan (misalnya AKS-261230-1234) yang diterima saat checkout."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Apakah tersedia revisi dan jaminan kerahasiaan dokumen?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Ya, setiap paket menyertakan kuota revisi sesuai rincian layanan dan seluruh berkas pelanggan dijaga kerahasiaannya."
-                }
-              }
-            ]
-          }
-        ]
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mading Digital — Ikerahma</title>
+  <meta name="description" content="Portal Mading Digital Ikerahma — Terbuka untuk semua, update karya PDF, Foto, Word, PPT, YouTube, dan Link secara otomatis." />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 3rem 1.25rem 2.75rem;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    header p {
+      max-width: 660px;
+      margin: 0 auto 1.5rem;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1.04rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #111827;
+    }
+
+    .btn-accent:hover {
+      background: #fbbf24;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      justify-content: space-between;
+      margin: 2.25rem 0 1.5rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.6rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Kartu Putih Default (Word, PPT, Tulisan) */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Kartu Visual (Foto, Cover PDF, YouTube, Link Preview) */
+    .card.card-visual {
+      padding: 0;
+      overflow: hidden;
+      background: #0f172a;
+      border: none;
+      position: relative;
+    }
+
+    .card-visual-wrap {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      background: #1e293b;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .card-visual-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .card-visual-img.center-crop {
+      object-position: center center;
+    }
+
+    .card-fallback-cover {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      padding: 1.25rem;
+      text-align: center;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+    }
+
+    .card-fallback-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px;
+      object-fit: contain;
+    }
+
+    .card-visual-domain {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      word-break: break-all;
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.25);
+      pointer-events: none;
+    }
+
+    .play-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      padding-left: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-visual-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-visual-badge.pdf-badge {
+      background: rgba(220, 38, 38, 0.92);
+    }
+
+    .card-visual-badge.yt-badge {
+      background: rgba(220, 38, 38, 0.92);
+    }
+
+    .card-visual-badge.link-badge {
+      background: rgba(37, 99, 235, 0.92);
+    }
+
+    .card-visual-bar {
+      background: rgba(15, 23, 42, 0.95);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .card-visual-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-visual-bar .card-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 0.5rem;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.8rem;
+    }
+
+    .card-visual-bar .read-btn {
+      color: #93c5fd;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .tag-wrap {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .tag-file {
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .tag-word {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .tag-ppt {
+      background: #fff7ed;
+      color: #c2410c;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .read-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      margin-right: 0.2rem;
+      text-decoration: none;
+    }
+
+    .read-btn:hover {
+      text-decoration: underline;
+    }
+
+    .edit-btn {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.78rem;
+      padding: 0.26rem 0.6rem;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .edit-btn:hover {
+      background: #dbeafe;
+    }
+
+    .delete-btn {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.78rem;
+      padding: 0.26rem 0.6rem;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .delete-btn:hover {
+      background: #fee2e2;
+    }
+
+    .delete-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
+    .submit-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #fff;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .file-drop {
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .file-hint {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+      font-size: 0.88rem;
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .checkbox-row input {
+      width: auto;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.95rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .info-note {
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      max-width: 780px;
+      width: 100%;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    .modal-file-frame {
+      width: 100%;
+      height: 460px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+
+    .modal-yt-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 10px;
+      margin-top: 1rem;
+      background: #000;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 1rem;
+      background: #f8fafc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
       }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="badge-top">Terbuka untuk Semua • Update Otomatis</span>
+      <h1>Mading Digital Ikerahma</h1>
+      <p>Ruang informasi, karya tulis, foto, PDF, Word, PPT, YouTube, dan tautan penting bersama. Karya yang dikirim langsung terbit otomatis!</p>
+      <div class="hero-actions">
+        <a href="#daftar-mading" class="btn btn-outline-light">
+          Lihat Papan Mading
+        </a>
+        <a href="#kirim-karya" class="btn btn-accent">
+          + Kirim Karya Sekarang
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="daftar-mading" class="controls">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab-btn active" data-category="Semua">Semua</button>
+        <button class="tab-btn" data-category="Pengumuman">Pengumuman</button>
+        <button class="tab-btn" data-category="Artikel">Artikel</button>
+        <button class="tab-btn" data-category="Karya">Karya</button>
+        <button class="tab-btn" data-category="Agenda">Agenda</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Cari judul atau isi mading..." />
+      </div>
+    </section>
+
+    <section class="grid" id="madingGrid">
+      <div class="empty-state">Memuat karya mading...</div>
+    </section>
+
+    <section id="kirim-karya" class="submit-section">
+      <div class="section-header">
+        <h2>Kirim & Terbitkan Karya ke Mading</h2>
+        <p>Bisa mengirim <strong>tulisan</strong>, <strong>upload file (PDF, Foto, Word, PPT)</strong>, maupun <strong>tautan/link (YouTube, Link Ujian, Google Form, Website)</strong>.</p>
+      </div>
+
+      <form id="karyaForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="namaPengirim">Nama Pengirim *</label>
+            <input type="text" id="namaPengirim" placeholder="Contoh: Rania / Kelas XI-A" required />
+          </div>
+
+          <div class="form-group">
+            <label for="kategoriKarya">Kategori *</label>
+            <select id="kategoriKarya" required>
+              <option value="Karya">Karya (Puisi / Cerpen / Poster / Foto / Video)</option>
+              <option value="Artikel">Artikel / Opini</option>
+              <option value="Pengumuman">Pengumuman / Link Ujian</option>
+              <option value="Agenda">Agenda / Kegiatan</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="judulKarya">Judul Karya / Tautan *</label>
+            <input type="text" id="judulKarya" placeholder="Contoh: Link Ujian Matematika / Video Edukasi..." required />
+          </div>
+
+          <div class="form-group full">
+            <label for="ringkasanKarya">Ringkasan Singkat (Opsional)</label>
+            <input type="text" id="ringkasanKarya" placeholder="1–2 kalimat penjelasan singkat tentang karya atau link ini..." />
+          </div>
+
+          <div class="form-group full">
+            <label for="isiKarya">Isi Tulisan Lengkap / Petunjuk (Opsional)</label>
+            <textarea id="isiKarya" rows="3" placeholder="Tulis artikel/puisi/petunjuk pengerjaan di sini..."></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label for="karyaLinkInput">Kirim Berupa Tautan / Link (Opsional: YouTube, Link Ujian, Google Form, Web)</label>
+            <input
+              type="text"
+              id="karyaLinkInput"
+              placeholder="Contoh: https://www.youtube.com/watch?v=... atau https://forms.gle/..."
+            />
+          </div>
+
+          <div class="form-group full">
+            <label for="karyaFileInput">ATAU Upload File Karya (Opsional: PDF, Foto, Word, atau PPT)</label>
+            <div class="file-drop">
+              <input
+                type="file"
+                id="karyaFileInput"
+                accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.doc,.docx,.ppt,.pptx,application/pdf,image/*,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+              />
+              <p class="file-hint">
+                Mendukung <strong>PDF</strong>, <strong>Foto (JPG/PNG/WEBP/GIF)</strong>, <strong>Word (DOC/DOCX)</strong>, dan <strong>PPT (PPT/PPTX)</strong> — maksimal <strong>100 MB</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.25rem;">
+          <button type="submit" id="submitBtn" class="btn btn-primary">
+            Kirim & Terbitkan Sekarang ↗
+          </button>
+        </div>
+
+        <div id="formStatus" class="status-msg"></div>
+
+        <div class="info-note" id="setupNotice">
+          <strong>Status Koneksi:</strong> Menghubungkan ke database...
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal Baca Artikel / File / Link -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="tag" id="modalCategory">Kategori</span>
+          <h2 id="modalTitle" style="margin-top: 0.5rem;">Judul</h2>
+        </div>
+        <button class="close-btn" id="closeModal" aria-label="Tutup">✕</button>
+      </div>
+      <p id="modalMeta" style="color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem;"></p>
+      <div id="modalBody" style="white-space: pre-line; font-size: 0.98rem;"></div>
+      <div id="modalFileArea"></div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Karya -->
+  <div class="modal-backdrop" id="editModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="tag">Edit Karya</span>
+          <h2 id="editModalTitle" style="margin-top: 0.5rem;">Ubah Data, File, atau Link</h2>
+        </div>
+        <button class="close-btn" id="closeEditModal" aria-label="Tutup">✕</button>
+      </div>
+
+      <form id="editKaryaForm">
+        <input type="hidden" id="editPostId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="editNamaPengirim">Nama Pengirim *</label>
+            <input type="text" id="editNamaPengirim" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editKategoriKarya">Kategori *</label>
+            <select id="editKategoriKarya" required>
+              <option value="Karya">Karya (Puisi / Cerpen / Poster / Foto / Video)</option>
+              <option value="Artikel">Artikel / Opini</option>
+              <option value="Pengumuman">Pengumuman / Link Ujian</option>
+              <option value="Agenda">Agenda / Kegiatan</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="editJudulKarya">Judul Karya / Tautan *</label>
+            <input type="text" id="editJudulKarya" required />
+          </div>
+
+          <div class="form-group full">
+            <label for="editRingkasanKarya">Ringkasan Singkat</label>
+            <input type="text" id="editRingkasanKarya" />
+          </div>
+
+          <div class="form-group full">
+            <label for="editIsiKarya">Isi Tulisan Lengkap</label>
+            <textarea id="editIsiKarya" rows="3"></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label for="editLinkInput">Tautan / Link (Opsional)</label>
+            <input type="text" id="editLinkInput" placeholder="https://..." />
+          </div>
+
+          <div class="form-group full">
+            <label for="editFileInput">Atau Ganti dengan File Baru (Opsional: PDF, Foto, Word, PPT)</label>
+            <div class="file-drop">
+              <p id="currentFileInfo" class="file-hint" style="margin-top: 0; margin-bottom: 0.5rem; font-weight: 600;"></p>
+              <input
+                type="file"
+                id="editFileInput"
+                accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.doc,.docx,.ppt,.pptx,application/pdf,image/*,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+              />
+              <p class="file-hint">Biarkan kosong jika tidak ingin mengunggah file baru (maksimal 100 MB).</p>
+              <label class="checkbox-row" id="removeOldFileWrap" style="display: none;">
+                <input type="checkbox" id="removeOldFileCheck" />
+                Hapus file/link lampiran saat ini
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="editFormStatus" class="status-msg"></div>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem;">
+          <button type="submit" id="saveEditBtn" class="btn btn-primary">Simpan Perubahan</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© <span id="year"></span> Mading Digital Ikerahma</p>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = "https://elfvpbvjlrfpbdiclphz.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_JKoLKOJVJj2oAA63U0x_6g_HhMGKlyA";
+    const ADMIN_PIN = "160803";
+    const MAX_FILE_SIZE_MB = 100;
+    const STORAGE_MARKER = "/storage/v1/object/public/mading-pdfs/";
+
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    const defaultPosts = [
+      {
+        id: "default-1",
+        kategori: "Pengumuman",
+        judul: "Selamat Datang di Portal Mading Digital Ikerahma",
+        tanggal: "Utama",
+        penulis: "Redaksi Mading",
+        ringkasan: "Portal ini terhubung otomatis ke database. Bisa kirim tulisan, foto, PDF, Word, PPT, video YouTube, maupun link ujian/website.",
+        isi: "Selamat datang di website resmi Mading Digital Ikerahma!\n\nGunakan form di bagian bawah untuk mengirim artikel, foto, PDF, Word, PPT, link YouTube, atau link ujian/website. Begitu dikirim, karya langsung tampil di papan mading ini.",
+        pdf_url: ""
+      }
+    ];
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let allPosts = [...defaultPosts];
+    let activeCategory = "Semua";
+    let editingPost = null;
+    const pdfCoverCache = new Map();
+
+    // Cache pratinjau link di memori + localStorage agar cepat dan hemat kuota
+    const LINK_CACHE_KEY = "mading_link_preview_cache_v1";
+    const linkPreviewCache = new Map();
+    try {
+      const saved = JSON.parse(localStorage.getItem(LINK_CACHE_KEY) || "{}");
+      Object.entries(saved).forEach(([k, v]) => linkPreviewCache.set(k, v));
+    } catch (_) {}
+
+    function saveLinkCache(url, previewObj) {
+      linkPreviewCache.set(url, previewObj);
+      try {
+        const obj = Object.fromEntries(linkPreviewCache.entries());
+        localStorage.setItem(LINK_CACHE_KEY, JSON.stringify(obj));
+      } catch (_) {}
+    }
+
+    const grid = document.getElementById("madingGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryTabs = document.getElementById("categoryTabs");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModal = document.getElementById("closeModal");
+    const editModalBackdrop = document.getElementById("editModalBackdrop");
+    const closeEditModal = document.getElementById("closeEditModal");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const setupNotice = document.getElementById("setupNotice");
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatTanggal(isoString) {
+      if (!isoString) return "Terbaru";
+      const d = new Date(isoString);
+      if (isNaN(d.getTime())) return isoString;
+      return d.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function normalizeSafeUrl(raw) {
+      const trimmed = (raw || "").trim();
+      if (!trimmed) return "";
+      const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : "https://" + trimmed;
+      try {
+        const parsed = new URL(withProto);
+        if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+        if (!parsed.hostname.includes(".")) return null;
+        return parsed.href;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return "";
+      try {
+        const u = new URL(url);
+        const host = u.hostname.replace(/^www\./, "").toLowerCase();
+        if (host === "youtu.be") {
+          return u.pathname.split("/").filter(Boolean)[0] || "";
+        }
+        if (host.includes("youtube.com")) {
+          if (u.searchParams.get("v")) return u.searchParams.get("v");
+          const parts = u.pathname.split("/").filter(Boolean);
+          if (["embed", "shorts", "live", "v"].includes(parts[0]) && parts[1]) {
+            return parts[1];
+          }
+        }
+      } catch (_) {}
+      return "";
+    }
+
+    function isUploadedStorageUrl(url) {
+      return Boolean(url && url.includes(STORAGE_MARKER));
+    }
+
+    function getDomainName(url) {
+      try {
+        return new URL(url).hostname.replace(/^www\./, "");
+      } catch (_) {
+        return "Tautan";
+      }
+    }
+
+    function getFriendlyLinkBadge(url) {
+      const lower = (url || "").toLowerCase();
+      if (lower.includes("docs.google.com/forms") || lower.includes("forms.gle")) return "FORM / UJIAN";
+      if (lower.includes("quizizz") || lower.includes("kahoot") || lower.includes("wordwall")) return "KUIS / UJIAN";
+      if (lower.includes("drive.google.com")) return "GOOGLE DRIVE";
+      if (lower.includes("canva.com")) return "CANVA";
+      return "LINK";
+    }
+
+    function getFileType(url) {
+      if (!url) return "";
+      if (extractYouTubeId(url)) return "youtube";
+      const clean = url.split("?")[0].toLowerCase();
+      if (clean.endsWith(".pdf")) return "pdf";
+      if (/\.(jpg|jpeg|png|webp|gif)$/.test(clean)) return "image";
+      if (/\.(doc|docx)$/.test(clean)) return "word";
+      if (/\.(ppt|pptx)$/.test(clean)) return "ppt";
+      if (/^https?:\/\//i.test(url)) return "link";
+      return "file";
+    }
+
+    function getFileBadgeHtml(url) {
+      const type = getFileType(url);
+      if (type === "word") return '<span class="tag-file tag-word">WORD</span>';
+      if (type === "ppt") return '<span class="tag-file tag-ppt">PPT</span>';
+      if (type === "file") return '<span class="tag-file">FILE</span>';
+      return "";
+    }
+
+    function getReadLabel(url) {
+      const type = getFileType(url);
+      if (type === "pdf") return "Baca PDF →";
+      if (type === "image") return "Lihat →";
+      if (type === "youtube") return "Tonton →";
+      if (type === "link") return "Buka Link →";
+      if (type === "word") return "Buka Word →";
+      if (type === "ppt") return "Buka PPT →";
+      if (type === "file") return "Buka File →";
+      return "Baca →";
+    }
+
+    function validateSelectedFile(file) {
+      if (!file) return null;
+      const allowedExt = /\.(pdf|jpe?g|png|webp|gif|docx?|pptx?)$/i.test(file.name);
+      const allowedMime =
+        file.type === "application/pdf" ||
+        file.type.startsWith("image/") ||
+        file.type === "application/msword" ||
+        file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+        file.type === "application/vnd.ms-powerpoint" ||
+        file.type === "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+
+      if (!allowedExt && !allowedMime) {
+        return "Format file harus PDF, Foto (JPG/PNG/WEBP/GIF), Word (DOC/DOCX), atau PowerPoint (PPT/PPTX)!";
+      }
+
+      if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+        return `Ukuran file maksimal ${MAX_FILE_SIZE_MB} MB.`;
+      }
+      return null;
+    }
+
+    function verifyAdminPin(actionLabel) {
+      if (!ADMIN_PIN.trim()) return true;
+      const inputPin = prompt(`Masukkan PIN Admin untuk ${actionLabel}:`);
+      if (inputPin === null) return false;
+      if (inputPin.trim() !== ADMIN_PIN.trim()) {
+        alert("PIN salah!");
+        return false;
+      }
+      return true;
+    }
+
+    async function removeStorageFileByUrl(url) {
+      if (!isUploadedStorageUrl(url)) return true;
+      const idx = url.indexOf(STORAGE_MARKER);
+      const filePath = decodeURIComponent(url.slice(idx + STORAGE_MARKER.length).split("?")[0]);
+      const { data, error } = await sb.storage.from("mading-pdfs").remove([filePath]);
+      return !error && Array.isArray(data) && data.length > 0;
+    }
+
+    async function uploadFileToStorage(file) {
+      const safeFileName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+      const { error: uploadError } = await sb.storage
+        .from("mading-pdfs")
+        .upload(safeFileName, file, {
+          contentType: file.type || "application/octet-stream",
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: publicUrlData } = sb.storage
+        .from("mading-pdfs")
+        .getPublicUrl(safeFileName);
+
+      return publicUrlData.publicUrl;
+    }
+
+    async function renderPdfCoverDataUrl(url) {
+      if (pdfCoverCache.has(url)) return pdfCoverCache.get(url);
+      if (!window.pdfjsLib) return null;
+
+      const loadingTask = window.pdfjsLib.getDocument({ url });
+      const pdf = await loadingTask.promise;
+      const page = await pdf.getPage(1);
+
+      const desiredWidth = 480;
+      const viewport1 = page.getViewport({ scale: 1 });
+      const scale = desiredWidth / viewport1.width;
+      const viewport = page.getViewport({ scale });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      const ctx = canvas.getContext("2d");
+
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+      pdfCoverCache.set(url, dataUrl);
+      try { pdf.destroy(); } catch (_) {}
+      return dataUrl;
+    }
+
+    function hydratePdfCovers() {
+      const slots = grid.querySelectorAll("[data-pdf-cover-url]");
+      slots.forEach(async (slot) => {
+        const url = slot.dataset.pdfCoverUrl;
+        const judul = slot.dataset.pdfTitle || "Sampul PDF";
+        if (!url) return;
+
+        try {
+          const dataUrl = await renderPdfCoverDataUrl(url);
+          if (!dataUrl || !slot.isConnected) return;
+
+          const img = document.createElement("img");
+          img.src = dataUrl;
+          img.alt = judul;
+          img.className = "card-visual-img";
+          slot.replaceChildren(img);
+
+          const badge = document.createElement("span");
+          badge.className = "card-visual-badge pdf-badge";
+          badge.textContent = "PDF";
+          slot.appendChild(badge);
+        } catch (_) {
+          const fallbackText = slot.querySelector(".pdf-loading-label");
+          if (fallbackText) fallbackText.textContent = "Dokumen PDF (Klik untuk membaca)";
+        }
+      });
+    }
+
+    async function fetchLinkPreview(url) {
+      if (linkPreviewCache.has(url)) return linkPreviewCache.get(url);
+
+      const apiUrl = `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true`;
+      const res = await fetch(apiUrl);
+      if (!res.ok) throw new Error("Preview unavailable");
+      const json = await res.json();
+      const imageUrl = json?.data?.image?.url || json?.data?.screenshot?.url || "";
+      const result = { imageUrl };
+      if (imageUrl) saveLinkCache(url, result);
+      return result;
+    }
+
+    function applyLinkPreviewToSlot(slot, imageUrl, title, badgeText) {
+      if (!slot.isConnected || !imageUrl) return;
+      const img = document.createElement("img");
+      img.src = imageUrl;
+      img.alt = title;
+      img.className = "card-visual-img center-crop";
+      img.loading = "lazy";
+      img.onerror = () => {
+        // Jika gambar pratinjau gagal dimuat, biarkan fallback ikon situs tampil
+      };
+      img.onload = () => {
+        if (!slot.isConnected) return;
+        slot.replaceChildren(img);
+        const badge = document.createElement("span");
+        badge.className = "card-visual-badge link-badge";
+        badge.textContent = badgeText;
+        slot.appendChild(badge);
+      };
+    }
+
+    function hydrateLinkPreviews() {
+      const slots = grid.querySelectorAll("[data-link-preview-url]");
+      slots.forEach(async (slot) => {
+        const url = slot.dataset.linkPreviewUrl;
+        const title = slot.dataset.linkTitle || "Pratinjau Tautan";
+        const badgeText = slot.dataset.linkBadge || "LINK";
+        if (!url) return;
+
+        try {
+          const preview = await fetchLinkPreview(url);
+          if (preview && preview.imageUrl) {
+            applyLinkPreviewToSlot(slot, preview.imageUrl, title, badgeText);
+          }
+        } catch (_) {
+          // Gunakan tampilan fallback ikon situs + domain yang sudah ada
+        }
+      });
+    }
+
+    function renderPosts() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = allPosts.filter((post) => {
+        const matchCategory = activeCategory === "Semua" || post.kategori === activeCategory;
+        const matchKeyword =
+          (post.judul || "").toLowerCase().includes(keyword) ||
+          (post.ringkasan || "").toLowerCase().includes(keyword) ||
+          (post.penulis || "").toLowerCase().includes(keyword);
+        return matchCategory && matchKeyword;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Belum ada karya yang sesuai dengan pencarian.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((post) => {
+          const fileType = getFileType(post.pdf_url);
+
+          // 1. Foto
+          if (fileType === "image") {
+            return `
+              <article class="card card-visual">
+                <div class="card-visual-wrap" data-post-id="${escapeHtml(post.id)}">
+                  <img
+                    src="${escapeHtml(post.pdf_url)}"
+                    alt="${escapeHtml(post.judul)}"
+                    class="card-visual-img center-crop"
+                    loading="lazy"
+                  />
+                  <span class="card-visual-badge">FOTO</span>
+                </div>
+                <div class="card-visual-bar">
+                  <div class="card-visual-title" title="${escapeHtml(post.judul)}">${escapeHtml(post.judul)}</div>
+                  <div class="card-footer">
+                    <span>Oleh: ${escapeHtml(post.penulis)}</span>
+                    <div class="card-actions">
+                      <button class="read-btn" data-post-id="${escapeHtml(post.id)}">Lihat →</button>
+                      <button class="edit-btn" data-edit-id="${escapeHtml(post.id)}">Edit</button>
+                      <button class="delete-btn" data-delete-id="${escapeHtml(post.id)}">Hapus</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }
+
+          // 2. PDF (tampilkan sampul halaman 1)
+          if (fileType === "pdf") {
+            const cachedCover = pdfCoverCache.get(post.pdf_url);
+            return `
+              <article class="card card-visual">
+                <div
+                  class="card-visual-wrap"
+                  data-post-id="${escapeHtml(post.id)}"
+                  ${cachedCover ? "" : `data-pdf-cover-url="${escapeHtml(post.pdf_url)}" data-pdf-title="${escapeHtml(post.judul)}"`}
+                >
+                  ${
+                    cachedCover
+                      ? `<img src="${cachedCover}" alt="${escapeHtml(post.judul)}" class="card-visual-img" />`
+                      : `<div class="card-fallback-cover">
+                           <span style="font-size:2rem;">📄</span>
+                           <span class="pdf-loading-label">Memuat sampul PDF...</span>
+                         </div>`
+                  }
+                  <span class="card-visual-badge pdf-badge">PDF</span>
+                </div>
+                <div class="card-visual-bar">
+                  <div class="card-visual-title" title="${escapeHtml(post.judul)}">${escapeHtml(post.judul)}</div>
+                  <div class="card-footer">
+                    <span>Oleh: ${escapeHtml(post.penulis)}</span>
+                    <div class="card-actions">
+                      <button class="read-btn" data-post-id="${escapeHtml(post.id)}">Baca PDF →</button>
+                      <button class="edit-btn" data-edit-id="${escapeHtml(post.id)}">Edit</button>
+                      <button class="delete-btn" data-delete-id="${escapeHtml(post.id)}">Hapus</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }
+
+          // 3. YouTube (langsung tampilkan thumbnail video YouTube + tombol putar)
+          if (fileType === "youtube") {
+            const ytId = extractYouTubeId(post.pdf_url);
+            const thumbUrl = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+            return `
+              <article class="card card-visual">
+                <div class="card-visual-wrap" data-post-id="${escapeHtml(post.id)}">
+                  <img
+                    src="${escapeHtml(thumbUrl)}"
+                    alt="${escapeHtml(post.judul)}"
+                    class="card-visual-img center-crop"
+                    loading="lazy"
+                  />
+                  <div class="play-overlay">
+                    <div class="play-circle">▶</div>
+                  </div>
+                  <span class="card-visual-badge yt-badge">YOUTUBE</span>
+                </div>
+                <div class="card-visual-bar">
+                  <div class="card-visual-title" title="${escapeHtml(post.judul)}">${escapeHtml(post.judul)}</div>
+                  <div class="card-footer">
+                    <span>Oleh: ${escapeHtml(post.penulis)}</span>
+                    <div class="card-actions">
+                      <button class="read-btn" data-post-id="${escapeHtml(post.id)}">Tonton →</button>
+                      <button class="edit-btn" data-edit-id="${escapeHtml(post.id)}">Edit</button>
+                      <button class="delete-btn" data-delete-id="${escapeHtml(post.id)}">Hapus</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }
+
+          // 4. Tautan / Link Umum (Link Ujian, Google Form, Website, dll.)
+          if (fileType === "link") {
+            const domain = getDomainName(post.pdf_url);
+            const badgeText = getFriendlyLinkBadge(post.pdf_url);
+            const cachedPreview = linkPreviewCache.get(post.pdf_url);
+            const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
+
+            return `
+              <article class="card card-visual">
+                <div
+                  class="card-visual-wrap"
+                  data-post-id="${escapeHtml(post.id)}"
+                  ${cachedPreview?.imageUrl ? "" : `data-link-preview-url="${escapeHtml(post.pdf_url)}" data-link-title="${escapeHtml(post.judul)}" data-link-badge="${escapeHtml(badgeText)}"`}
+                >
+                  ${
+                    cachedPreview?.imageUrl
+                      ? `<img src="${escapeHtml(cachedPreview.imageUrl)}" alt="${escapeHtml(post.judul)}" class="card-visual-img center-crop" loading="lazy" />`
+                      : `<div class="card-fallback-cover">
+                           <img src="${escapeHtml(faviconUrl)}" alt="${escapeHtml(domain)}" class="card-fallback-icon" />
+                           <strong>${escapeHtml(badgeText)}</strong>
+                           <span class="card-visual-domain">${escapeHtml(domain)}</span>
+                         </div>`
+                  }
+                  <span class="card-visual-badge link-badge">${escapeHtml(badgeText)}</span>
+                </div>
+                <div class="card-visual-bar">
+                  <div class="card-visual-title" title="${escapeHtml(post.judul)}">${escapeHtml(post.judul)}</div>
+                  <div class="card-footer">
+                    <span>Oleh: ${escapeHtml(post.penulis)}</span>
+                    <div class="card-actions">
+                      <a href="${escapeHtml(post.pdf_url)}" target="_blank" rel="noopener noreferrer" class="read-btn">Buka Link ↗</a>
+                      <button class="edit-btn" data-edit-id="${escapeHtml(post.id)}">Edit</button>
+                      <button class="delete-btn" data-delete-id="${escapeHtml(post.id)}">Hapus</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }
+
+          // 5. Word, PPT, atau tulisan biasa (kartu putih)
+          return `
+            <article class="card">
+              <div>
+                <div class="card-meta">
+                  <div class="tag-wrap">
+                    <span class="tag">${escapeHtml(post.kategori)}</span>
+                    ${getFileBadgeHtml(post.pdf_url)}
+                  </div>
+                  <span>${escapeHtml(post.tanggal || formatTanggal(post.created_at))}</span>
+                </div>
+                <h3>${escapeHtml(post.judul)}</h3>
+                <p>${escapeHtml(post.ringkasan)}</p>
+              </div>
+              <div class="card-footer">
+                <span>Oleh: ${escapeHtml(post.penulis)}</span>
+                <div class="card-actions">
+                  <button class="read-btn" data-post-id="${escapeHtml(post.id)}">
+                    ${getReadLabel(post.pdf_url)}
+                  </button>
+                  ${
+                    String(post.id) !== "default-1"
+                      ? `<button class="edit-btn" data-edit-id="${escapeHtml(post.id)}">Edit</button>
+                         <button class="delete-btn" data-delete-id="${escapeHtml(post.id)}">Hapus</button>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      hydratePdfCovers();
+      hydrateLinkPreviews();
+    }
+
+    function openEditModal(post) {
+      if (!verifyAdminPin(`mengedit "${post.judul}"`)) return;
+
+      editingPost = post;
+      document.getElementById("editPostId").value = post.id;
+      document.getElementById("editNamaPengirim").value = post.penulis || "";
+      document.getElementById("editKategoriKarya").value = post.kategori || "Karya";
+      document.getElementById("editJudulKarya").value = post.judul || "";
+      document.getElementById("editRingkasanKarya").value = post.ringkasan || "";
+      document.getElementById("editIsiKarya").value = post.isi || "";
+      document.getElementById("editFileInput").value = "";
+      document.getElementById("removeOldFileCheck").checked = false;
+
+      const editStatus = document.getElementById("editFormStatus");
+      editStatus.className = "status-msg";
+      editStatus.textContent = "";
+
+      const currentFileInfo = document.getElementById("currentFileInfo");
+      const removeOldWrap = document.getElementById("removeOldFileWrap");
+      const editLinkInput = document.getElementById("editLinkInput");
+
+      if (post.pdf_url && !isUploadedStorageUrl(post.pdf_url)) {
+        editLinkInput.value = post.pdf_url;
+        currentFileInfo.textContent = "Saat ini berupa tautan/link di kolom di atas.";
+        removeOldWrap.style.display = "flex";
+      } else if (post.pdf_url) {
+        editLinkInput.value = "";
+        const rawName = decodeURIComponent(post.pdf_url.split("/").pop().split("?")[0]);
+        currentFileInfo.textContent = `File saat ini: ${rawName}`;
+        removeOldWrap.style.display = "flex";
+      } else {
+        editLinkInput.value = "";
+        currentFileInfo.textContent = "Saat ini belum ada file atau link lampiran.";
+        removeOldWrap.style.display = "none";
+      }
+
+      editModalBackdrop.classList.add("open");
+    }
+
+    function closeEditModalFn() {
+      editModalBackdrop.classList.remove("open");
+      editingPost = null;
+    }
+
+    closeEditModal.addEventListener("click", closeEditModalFn);
+    cancelEditBtn.addEventListener("click", closeEditModalFn);
+    editModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === editModalBackdrop) closeEditModalFn();
+    });
+
+    document.getElementById("editKaryaForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!editingPost) return;
+
+      const editStatus = document.getElementById("editFormStatus");
+      const saveBtn = document.getElementById("saveEditBtn");
+      editStatus.className = "status-msg";
+      editStatus.textContent = "";
+
+      const penulis = document.getElementById("editNamaPengirim").value.trim();
+      const kategori = document.getElementById("editKategoriKarya").value;
+      const judul = document.getElementById("editJudulKarya").value.trim();
+      const ringkasan = document.getElementById("editRingkasanKarya").value.trim() || "-";
+      const isi = document.getElementById("editIsiKarya").value.trim();
+      const rawEditLink = document.getElementById("editLinkInput").value.trim();
+      const newFile = document.getElementById("editFileInput").files[0];
+      const removeOldOnly = document.getElementById("removeOldFileCheck").checked;
+
+      const fileError = validateSelectedFile(newFile);
+      if (fileError) {
+        editStatus.className = "status-msg error";
+        editStatus.textContent = fileError;
+        return;
+      }
+
+      let normalizedLink = "";
+      if (rawEditLink && !newFile && !removeOldOnly) {
+        normalizedLink = normalizeSafeUrl(rawEditLink);
+        if (!normalizedLink) {
+          editStatus.className = "status-msg error";
+          editStatus.textContent = "Format link tidak valid. Contoh: https://www.youtube.com/... atau https://forms.gle/...";
+          return;
+        }
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Menyimpan perubahan...";
+
+      try {
+        let finalFileUrl = editingPost.pdf_url || "";
+        const oldFileUrl = editingPost.pdf_url || "";
+
+        if (removeOldOnly) {
+          finalFileUrl = "";
+        } else if (newFile) {
+          finalFileUrl = await uploadFileToStorage(newFile);
+        } else if (normalizedLink) {
+          finalFileUrl = normalizedLink;
+        } else if (!rawEditLink && oldFileUrl && !isUploadedStorageUrl(oldFileUrl)) {
+          finalFileUrl = "";
+        }
+
+        const { data: updatedRows, error } = await sb
+          .from("mading_posts")
+          .update({
+            penulis,
+            kategori,
+            judul,
+            ringkasan,
+            isi,
+            pdf_url: finalFileUrl
+          })
+          .eq("id", editingPost.id)
+          .select();
+
+        if (error) throw error;
+        if (!updatedRows || updatedRows.length === 0) {
+          throw new Error(
+            "Database menolak perubahan. Pastikan SQL izin UPDATE untuk tabel mading_posts sudah dijalankan di Supabase."
+          );
+        }
+
+        if (oldFileUrl && finalFileUrl !== oldFileUrl) {
+          pdfCoverCache.delete(oldFileUrl);
+          await removeStorageFileByUrl(oldFileUrl);
+        }
+
+        closeEditModalFn();
+        await loadSupabasePosts();
+      } catch (err) {
+        editStatus.className = "status-msg error";
+        editStatus.textContent = "Gagal menyimpan perubahan: " + (err.message || "Terjadi kesalahan.");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Simpan Perubahan";
+      }
+    });
+
+    async function deletePost(post, btnEl) {
+      if (!verifyAdminPin(`menghapus "${post.judul}"`)) return;
+
+      btnEl.disabled = true;
+      btnEl.textContent = "Menghapus...";
+
+      try {
+        let storageWarning = "";
+
+        if (post.pdf_url) {
+          pdfCoverCache.delete(post.pdf_url);
+          const removed = await removeStorageFileByUrl(post.pdf_url);
+          if (!removed) {
+            storageWarning =
+              "Karya berhasil dihapus dari mading, tetapi file di Storage belum ikut terhapus karena izin DELETE pada storage.objects belum aktif.";
+          }
+        }
+
+        const { data: deletedRows, error } = await sb
+          .from("mading_posts")
+          .delete()
+          .eq("id", post.id)
+          .select();
+
+        if (error) throw error;
+
+        if (!deletedRows || deletedRows.length === 0) {
+          throw new Error(
+            "Database menolak penghapusan. Pastikan SQL izin DELETE untuk tabel mading_posts sudah dijalankan di Supabase."
+          );
+        }
+
+        await loadSupabasePosts();
+        if (storageWarning) {
+          alert(storageWarning);
+        }
+      } catch (err) {
+        alert("Gagal menghapus karya: " + (err.message || "Terjadi kesalahan."));
+        btnEl.disabled = false;
+        btnEl.textContent = "Hapus";
+      }
+    }
+
+    grid.addEventListener("click", (e) => {
+      const editBtn = e.target.closest(".edit-btn");
+      if (editBtn) {
+        const id = editBtn.dataset.editId;
+        const post = allPosts.find((p) => String(p.id) === String(id));
+        if (post) openEditModal(post);
+        return;
+      }
+
+      const delBtn = e.target.closest(".delete-btn");
+      if (delBtn) {
+        const id = delBtn.dataset.deleteId;
+        const post = allPosts.find((p) => String(p.id) === String(id));
+        if (post) deletePost(post, delBtn);
+        return;
+      }
+
+      const trigger = e.target.closest("[data-post-id]");
+      if (!trigger) return;
+      const id = trigger.dataset.postId;
+      const post = allPosts.find((p) => String(p.id) === String(id));
+      if (!post) return;
+
+      document.getElementById("modalCategory").textContent = post.kategori;
+      document.getElementById("modalTitle").textContent = post.judul;
+      document.getElementById("modalMeta").textContent =
+        `${post.penulis} • ${post.tanggal || formatTanggal(post.created_at)}`;
+      document.getElementById("modalBody").textContent = post.isi || (post.ringkasan !== "-" ? post.ringkasan : "");
+
+      const fileArea = document.getElementById("modalFileArea");
+      fileArea.innerHTML = "";
+
+      if (post.pdf_url && post.pdf_url.trim()) {
+        const cleanUrl = post.pdf_url.trim();
+        const fileType = getFileType(cleanUrl);
+
+        const link = document.createElement("a");
+        link.href = cleanUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "btn btn-primary";
+        link.style.marginTop = "1rem";
+
+        if (fileType === "youtube") {
+          const ytId = extractYouTubeId(cleanUrl);
+          link.textContent = "Tonton di YouTube ↗";
+          const frame = document.createElement("iframe");
+          frame.src = `https://www.youtube.com/embed/${ytId}`;
+          frame.className = "modal-yt-frame";
+          frame.title = "Video YouTube " + post.judul;
+          frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          frame.allowFullscreen = true;
+          fileArea.appendChild(link);
+          fileArea.appendChild(frame);
+        } else if (fileType === "link") {
+          link.textContent = "Buka Tautan Sekarang ↗";
+          const urlInfo = document.createElement("p");
+          urlInfo.style.fontSize = "0.85rem";
+          urlInfo.style.color = "var(--muted)";
+          urlInfo.style.marginTop = "0.65rem";
+          urlInfo.style.wordBreak = "break-all";
+          urlInfo.textContent = "Alamat link: " + cleanUrl;
+          fileArea.appendChild(link);
+          fileArea.appendChild(urlInfo);
+
+          const cached = linkPreviewCache.get(cleanUrl);
+          if (cached?.imageUrl) {
+            const img = document.createElement("img");
+            img.src = cached.imageUrl;
+            img.alt = post.judul;
+            img.className = "modal-img";
+            fileArea.appendChild(img);
+          }
+        } else if (fileType === "image") {
+          link.textContent = "Buka / Unduh Foto ↗";
+          const img = document.createElement("img");
+          img.src = cleanUrl;
+          img.alt = post.judul;
+          img.className = "modal-img";
+          fileArea.appendChild(link);
+          fileArea.appendChild(img);
+        } else if (fileType === "word" || fileType === "ppt") {
+          link.textContent = fileType === "ppt" ? "Unduh Presentasi PPT ↗" : "Unduh Dokumen Word ↗";
+          const note = document.createElement("p");
+          note.style.fontSize = "0.85rem";
+          note.style.color = "var(--muted)";
+          note.style.marginTop = "0.6rem";
+          note.textContent = "Pratinjau file di bawah. Jika tidak muncul, klik tombol Unduh di atas.";
+          const frame = document.createElement("iframe");
+          frame.src = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(cleanUrl)}`;
+          frame.className = "modal-file-frame";
+          frame.title = "Pratinjau " + post.judul;
+          fileArea.appendChild(link);
+          fileArea.appendChild(note);
+          fileArea.appendChild(frame);
+        } else if (fileType === "pdf") {
+          link.textContent = "Buka / Unduh PDF ↗";
+          const frame = document.createElement("iframe");
+          frame.src = cleanUrl;
+          frame.className = "modal-file-frame";
+          frame.title = "Dokumen PDF " + post.judul;
+          fileArea.appendChild(link);
+          fileArea.appendChild(frame);
+        } else {
+          link.textContent = "Buka / Unduh File ↗";
+          fileArea.appendChild(link);
+        }
+      }
+
+      modalBackdrop.classList.add("open");
+    });
+
+    closeModal.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    categoryTabs.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("tab-btn")) return;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      e.target.classList.add("active");
+      activeCategory = e.target.dataset.category;
+      renderPosts();
+    });
+
+    searchInput.addEventListener("input", renderPosts);
+
+    async function loadSupabasePosts() {
+      try {
+        const { data, error } = await sb
+          .from("mading_posts")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        allPosts = [...(data || []), ...defaultPosts];
+        setupNotice.innerHTML =
+          '<strong>Terhubung Otomatis (Supabase):</strong> Semua karya (tulisan, PDF, Foto, Word, PPT, YouTube, dan Link) langsung masuk database dan tampil untuk seluruh pengunjung.';
+        renderPosts();
+      } catch (err) {
+        setupNotice.innerHTML =
+          `<strong>Gagal memuat data Supabase:</strong> ${escapeHtml(err.message)}`;
+        renderPosts();
+      }
+    }
+
+    const karyaForm = document.getElementById("karyaForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formStatus = document.getElementById("formStatus");
+
+    karyaForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formStatus.className = "status-msg";
+      formStatus.textContent = "";
+
+      const penulis = document.getElementById("namaPengirim").value.trim();
+      const kategori = document.getElementById("kategoriKarya").value;
+      const judul = document.getElementById("judulKarya").value.trim();
+      const ringkasanInput = document.getElementById("ringkasanKarya").value.trim();
+      const isi = document.getElementById("isiKarya").value.trim();
+      const rawLink = document.getElementById("karyaLinkInput").value.trim();
+      const file = document.getElementById("karyaFileInput").files[0];
+
+      if (file && rawLink) {
+        formStatus.className = "status-msg error";
+        formStatus.textContent = "Pilih salah satu saja per kiriman: isi kolom Tautan/Link ATAU Upload File.";
+        return;
+      }
+
+      const fileError = validateSelectedFile(file);
+      if (fileError) {
+        formStatus.className = "status-msg error";
+        formStatus.textContent = fileError;
+        return;
+      }
+
+      let normalizedLink = "";
+      if (rawLink) {
+        normalizedLink = normalizeSafeUrl(rawLink);
+        if (!normalizedLink) {
+          formStatus.className = "status-msg error";
+          formStatus.textContent = "Format link tidak valid. Contoh: https://www.youtube.com/... atau https://forms.gle/...";
+          return;
+        }
+      }
+
+      const ringkasan = ringkasanInput || (file ? "Lampiran karya" : normalizedLink ? "Tautan karya" : "-");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sedang mengirim & menerbitkan...";
+
+      try {
+        let finalUrl = normalizedLink;
+
+        if (file) {
+          finalUrl = await uploadFileToStorage(file);
+        }
+
+        const { error: insertError } = await sb.from("mading_posts").insert([
+          {
+            kategori,
+            judul,
+            penulis,
+            ringkasan,
+            isi,
+            pdf_url: finalUrl
+          }
+        ]);
+
+        if (insertError) throw insertError;
+
+        karyaForm.reset();
+        await loadSupabasePosts();
+
+        formStatus.className = "status-msg success";
+        formStatus.textContent = "Berhasil! Karya Anda sudah langsung terbit di papan Mading Digital di atas.";
+        document.getElementById("daftar-mading").scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        formStatus.className = "status-msg error";
+        formStatus.textContent = "Gagal mengirim karya: " + (err.message || "Terjadi kesalahan.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim & Terbitkan Sekarang ↗";
+      }
+    });
+
+    sb.channel("mading-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "mading_posts" },
+        () => loadSupabasePosts()
+      )
+      .subscribe();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    loadSupabasePosts();
+  </script>
+</body>
 </html>
